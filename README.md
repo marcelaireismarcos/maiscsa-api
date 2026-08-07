@@ -1,6 +1,6 @@
-# Mais Náutico — API Server
+# Mais Santos — API Server
 
-API de notícias do Náutico Capibaribe para o app Android.
+API de notícias do Santos FC para o app Android.
 Agrega GE, NE10, Gazeta Esportiva, Folha PE e Google News em um único endpoint JSON.
 
 ## Endpoint
@@ -41,22 +41,22 @@ GET https://SEU-APP.onrender.com/health
 
 1. Acesse [github.com](https://github.com) e faça login
 2. Clique em **"New repository"** (botão verde no canto superior direito)
-3. Nome: `maisfluminense-api`
+3. Nome: `maissantos-api`
 4. Deixe **Public** marcado
 5. Clique em **"Create repository"**
-6. Na próxima tela, copie a URL do repositório (ex: `https://github.com/marcelaireismarcos/-maisfluminense-api.git`)
+6. Na próxima tela, copie a URL do repositório (ex: `https://github.com/marcelaireismarcos/maissantos-api.git`)
 
 Agora, no seu computador, abra o terminal na pasta `server` deste projeto:
 
 ```bash
-cd d:\Android\Noticias\MaisFluminense\server
+cd d:\Android\Noticias\MaisSantos\server
 git init
 git config --global user.email "marcelaireismarcos@gmail.com"
 git config --global user.name "marcelaireismarcos"
 git add .
 git commit -m "Initial commit"
 git branch -M main
-git remote add origin https://github.com/marcelaireismarcos/-maisfluminense-api.git
+git remote add origin https://github.com/marcelaireismarcos/maissantos-api.git
 git push -u origin main
 ```
 
@@ -67,9 +67,9 @@ git push -u origin main
 1. Acesse [render.com](https://render.com) e faça login
 2. Clique em **"New +"** → **"Web Service"**
 3. Clique em **"Connect account"** para conectar com seu GitHub
-4. Selecione o repositório `maisfluminense-api`
+4. Selecione o repositório `maissantos-api`
 5. Configure:
-   - **Name:** `maisfluminense-api`
+   - **Name:** `maissantos-api`
    - **Region:** `Oregon (US West)` (ou o mais próximo do Brasil disponível no plano free)
    - **Branch:** `main`
    - **Build Command:** `npm install`
@@ -85,12 +85,12 @@ O Render vai fazer o build automaticamente. Aguarde 2-3 minutos.
 
 Após o deploy, o Render mostra a URL do seu serviço:
 ```
-https://maisfluminense-api.onrender.com
+https://maissantos-api.onrender.com
 ```
 
 Teste no browser:
 ```
-https://maisfluminense-api.onrender.com/health
+https://maissantos-api.onrender.com/health
 ```
 
 Deve retornar: `{"status":"ok","timestamp":"..."}`
@@ -102,7 +102,7 @@ Deve retornar: `{"status":"ok","timestamp":"..."}`
 No Android Studio, abra o `strings.xml` e adicione:
 
 ```xml
-<string name="api_noticias_url">https://maisfluminense-api.onrender.com</string>
+<string name="api_noticias_url">https://maissantos-api.onrender.com</string>
 ```
 
 O app já está configurado para usar essa URL automaticamente.
@@ -126,7 +126,7 @@ restart/redeploy). O histórico de enquetes encerradas também fica salvo no ban
 
 O mesmo banco serve **vários aplicativos**, cada um com suas enquetes isoladas:
 
-- Tabela **`apps`**: um registro por app (`slug` único, ex.: `maisfluminense`).
+- Tabela **`apps`**: um registro por app (`slug` único, ex.: `maissantos`).
 - Coluna **`app_id`** em `enquetes`: isola as enquetes de cada app.
 
 Para escolher o app em qualquer endpoint de enquete, use:
@@ -137,7 +137,7 @@ X-App-Id: meuapp      (header HTTP)
 ```
 
 Se o app não existir ainda, ele é **registrado automaticamente** no primeiro
-uso. Sem parâmetro, assume `maisfluminense` — ou seja, o app Android atual
+uso. Sem parâmetro, assume `maissantos` — ou seja, o app Android atual
 continua funcionando **sem nenhuma mudança**.
 
 Variáveis de ambiente (valores padrão apontam para a conexão Umbler já usada
@@ -152,7 +152,7 @@ na pasta `php/`):
 | `DB_NAME` | `vikkynsnorth` | Banco de dados |
 
 Na primeira execução, as tabelas `apps`, `enquetes` e `enquetes_opcoes` são
-criadas automaticamente, o app padrão `maisfluminense` é registrado e os dados
+criadas automaticamente, o app padrão `maissantos` é registrado e os dados
 do `polls.json` antigo são migrados (se existirem).
 
 ### Opcional — criar as tabelas manualmente
@@ -176,8 +176,8 @@ POST /enquetes/encerrar     — encerrar { pollId }
 POST /enquetes/reset        — zerar votos da enquete ativa do app
 ```
 
-Exemplo multi-app: `GET /enquetes/ativa?app=maisnautico` retorna a enquete
-ativa do app "Mais Náutico", totalmente separada do "Mais Fluminense".
+Exemplo multi-app: `GET /enquetes/ativa?app=maissantos` retorna a enquete
+ativa do app "Mais Santos", totalmente separada do "Mais Santos".
 
 ## Importante — Plano Gratuito do Render
 

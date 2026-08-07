@@ -21,11 +21,11 @@ if (!Promise.allSettled) {
 
 // ─── Configuração das fontes raspadas ──────────────────────────
 const SOURCES = [
-  // ── GE Fluminense ────────────────────────────────────────────
-  // Página de notícias do Fluminense no Globo Esporte
+  // ── GE Santos ────────────────────────────────────────────────
+  // Página de notícias do Santos FC no Globo Esporte
   {
-    name:   'GE Fluminense',
-    url:    'https://ge.globo.com/rj/futebol/times/fluminense/',
+    name:   'GE Santos',
+    url:    'https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/',
     color:  '#9E1B32',
     selectors: {
       container: 'a.widget--card, .feed-post-body, .bastian-feed-item',
@@ -36,10 +36,10 @@ const SOURCES = [
       imageLazy: 'data-src, data-original-src',
     },
   },
-  // ── Gazeta Esportiva — página do Fluminense ──────────────────
+  // ── Gazeta Esportiva — página do Santos ──────────────────────
   {
     name:   'Gazeta Esportiva',
-    url:    'https://www.gazetaesportiva.com/times/fluminense/',
+    url:    'https://www.gazetaesportiva.com/times/santos/',
     color:  '#9E1B32',
     selectors: {
       container: 'section.interna li.noticia, .lista-noticias article',
@@ -53,27 +53,28 @@ const SOURCES = [
       if (!href) return false;
       return href.startsWith('https://www.gazetaesportiva.com/') && href.length > 60;
     },
-    // Filtro por título: só notícias que mencionam Fluminense
+    // Filtro por título: só notícias que mencionam o Santos FC
     titleFilter: function(title) {
       if (!title) return false;
       var lower = title.toLowerCase();
-      return lower.indexOf('fluminense') !== -1 || lower.indexOf('flu') !== -1
-          || lower.indexOf('tricolor') !== -1 || lower.indexOf('nense') !== -1
-          || lower.indexOf('laranjeiras') !== -1 || lower.indexOf('cano') !== -1
-          || lower.indexOf('ganso') !== -1 || lower.indexOf('arias') !== -1
-          || lower.indexOf('martinelli') !== -1 || lower.indexOf('andré') !== -1
-          || lower.indexOf('andre') !== -1 || lower.indexOf('kauã') !== -1
-          || lower.indexOf('kaua') !== -1 || lower.indexOf('mano') !== -1
-          || lower.indexOf('diniz') !== -1 || lower.indexOf('marcelo') !== -1
-          || lower.indexOf('felipe melo') !== -1 || lower.indexOf('gérson') !== -1
-          || lower.indexOf('german') !== -1 || lower.indexOf('costa') !== -1
-          || lower.indexOf('jhon') !== -1 || lower.indexOf('ariel') !== -1;
+      // Exclui outros "Santos" (Laguna, Guápiles, Dumont, Angola...) antes de aceitar
+      if (lower.indexOf('santos laguna') !== -1 || lower.indexOf('santos de guápiles') !== -1
+          || lower.indexOf('santos de guapiles') !== -1 || lower.indexOf('santos dumont') !== -1
+          || lower.indexOf('santos de angola') !== -1 || lower.indexOf('santos fc de angola') !== -1) {
+        return false;
+      }
+      return lower.indexOf('santos') !== -1 || lower.indexOf('peixe') !== -1
+          || lower.indexOf('vila belmiro') !== -1 || lower.indexOf('alvinegro praiano') !== -1
+          || lower.indexOf('santástico') !== -1 || lower.indexOf('santastico') !== -1
+          || lower.indexOf('meninos da vila') !== -1 || lower.indexOf('urbano caldeira') !== -1
+          || lower.indexOf('neymar') !== -1 || lower.indexOf('pelé') !== -1
+          || lower.indexOf('pele') !== -1 || lower.indexOf('robinho') !== -1;
     },
   },
-  // ── Lance! Fluminense ────────────────────────────────────────
+  // ── Lance! Santos ────────────────────────────────────────────
   {
     name:   'Lance!',
-    url:    'https://www.lance.com.br/fluminense/',
+    url:    'https://www.lance.com.br/santos/',
     color:  '#FF6F00',
     selectors: {
       container: 'article, .post-item, .card-noticia',

@@ -7,7 +7,7 @@
  * enquetes encerradas) ficam no banco do usuário e sobrevivem a tudo.
  *
  * MULTI-APP: todas as funções recebem o `appId` do app dono da enquete.
- * O slug do app (ex.: 'maisfluminense') é resolvido para o id via
+ * O slug do app (ex.: 'maissantos') é resolvido para o id via
  * resolveAppId() — que registra o app automaticamente no primeiro uso.
  *
  * Todas as funções públicas são assíncronas.
@@ -18,7 +18,7 @@ const pollDb = require('./pollDb');
 
 const DATA_FILE = path.join(__dirname, '..', 'data', 'polls.json');
 
-const DEFAULT_APP_SLUG = 'maisfluminense';
+const DEFAULT_APP_SLUG = 'maissantos';
 
 // ─── Vida útil da enquete: 30 horas ─────────────────────────────
 const POLL_LIFETIME_MS = 30 * 60 * 60 * 1000;
@@ -62,45 +62,48 @@ function expiresDb() {
   return new Date(Date.now() + POLL_LIFETIME_MS).toISOString().slice(0, 19).replace('T', ' ');
 }
 
-// ─── Enquetes padrão (criadas na primeira execução) ──────────────
+// ─── Enquetes padrão do Santos FC (criadas na primeira execução) ──
 // ─── SEM votos de seed ──────────────────────────────────────────
+// IMPORTANTE: cada app tem as PRÓPRIAS enquetes padrão — nunca são
+// compartilhadas entre apps (a separação é pela coluna app_id).
 function getDefaultPolls() {
   const now = nowDb();
   return [
     {
       id: 1,
-      question: 'Qual contratação você mais quer para o Fluminense?',
+      question: 'Qual contratação você mais quer para o Santos?',
       options: [
-        { id: 'a', text: 'Gabriel Barbosa (Gabigol)',  votes: 0 },
-        { id: 'b', text: 'Arrascaeta',                  votes: 0 },
-        { id: 'c', text: 'Pedro (Flamengo)',             votes: 0 },
-        { id: 'd', text: 'Nenhum desses',                votes: 0 },
+        { id: 'a', text: 'Centroavante de área',    votes: 0 },
+        { id: 'b', text: 'Lateral-direito',          votes: 0 },
+        { id: 'c', text: 'Meia criativo',            votes: 0 },
+        { id: 'd', text: 'Volante de marcação',      votes: 0 },
+        { id: 'e', text: 'Nenhum desses',            votes: 0 },
       ],
       active:    true,
       createdAt: now,
     },
     {
       id: 2,
-      question: 'Qual o maior ídolo da história do Fluminense?',
+      question: 'Qual o maior ídolo da história do Santos?',
       options: [
-        { id: 'a', text: 'Fred',               votes: 0 },
-        { id: 'b', text: 'Castilho',            votes: 0 },
-        { id: 'c', text: 'Assis',               votes: 0 },
-        { id: 'd', text: 'Conca',               votes: 0 },
-        { id: 'e', text: 'Telê Santana',        votes: 0 },
+        { id: 'a', text: 'Pelé',          votes: 0 },
+        { id: 'b', text: 'Pepe',           votes: 0 },
+        { id: 'c', text: 'Zito',           votes: 0 },
+        { id: 'd', text: 'Neymar',         votes: 0 },
+        { id: 'e', text: 'Robinho',        votes: 0 },
       ],
       active:    false,
       createdAt: now,
     },
     {
       id: 3,
-      question: 'O Fluminense vai ser campeão brasileiro em 2026?',
+      question: 'O Santos vai ser campeão brasileiro em 2026?',
       options: [
-        { id: 'a', text: 'Sim, com certeza!',    votes: 0 },
+        { id: 'a', text: 'Sim, com certeza!',     votes: 0 },
         { id: 'b', text: 'Vai brigar pelo título', votes: 0 },
-        { id: 'c', text: 'Vai ficar no G-4',       votes: 0 },
-        { id: 'd', text: 'Vai ficar no meio',      votes: 0 },
-        { id: 'e', text: 'Infelizmente não',       votes: 0 },
+        { id: 'c', text: 'Vai ficar no G-4',        votes: 0 },
+        { id: 'd', text: 'Vai ficar no meio',       votes: 0 },
+        { id: 'e', text: 'Infelizmente não',        votes: 0 },
       ],
       active:    false,
       createdAt: now,
@@ -114,7 +117,7 @@ const appIdCache = new Map();
 
 /**
  * Resolve o slug de um app para o id numérico (cria o app se não existir).
- * @param {string} [slug] - ex.: 'maisfluminense'. Default: maisfluminense
+ * @param {string} [slug] - ex.: 'maissantos'. Default: maissantos
  * @returns {Promise<number>}
  */
 async function resolveAppId(slug) {
@@ -134,10 +137,28 @@ async function resolveAppId(slug) {
     [s, s, nowDb()]
   );
   rows = await pollDb.select('SELECT id FROM apps WHERE slug = ?', [s]);
-  const id = rows.length ? rows[0].id : 1;
-  appIdCache.set(s, id);
-  console.log(`[pollManager] App "${s}" registrado automaticamente (id ${id}).`);
-  return id;
+  if (rows.length) {
+    const id = rows[0].id;
+    appIdCache.set(s, id);
+    console.log(`[pollManager] App "${s}" registrado automaticamente (id ${id}).`);
+    return id;
+  }
+
+  // Último recurso: NUNCA retornar um id fixo (poderia apontar para o app de
+  // outro cliente). Garante o app padrão deste sistema e retorna o id dele.
+  const defaultSlug = DEFAULT_APP_SLUG;
+  await pollDb.query(
+    'INSERT IGNORE INTO apps (slug, nome, created_at) VALUES (?, ?, ?)',
+    [defaultSlug, 'Mais Santos', nowDb()]
+  );
+  rows = await pollDb.select('SELECT id FROM apps WHERE slug = ?', [defaultSlug]);
+  if (rows.length) {
+    const id = rows[0].id;
+    appIdCache.set(defaultSlug, id);
+    console.log(`[pollManager] App padrão "${defaultSlug}" garantido (id ${id}).`);
+    return id;
+  }
+  throw new Error('Não foi possível registrar o app de enquetes no banco.');
 }
 
 // ─── Montagem da resposta pública ───────────────────────────────
@@ -223,13 +244,19 @@ async function init() {
 
   const appId = await resolveAppId(DEFAULT_APP_SLUG);
 
-  const countRows = await pollDb.select('SELECT COUNT(*) AS n FROM enquetes');
+  // Seed SEMPRE escopado ao app: verifica se ESTE app já tem enquetes.
+  // (Nunca conta o total global — banco compartilhado tem enquetes de
+  // vários apps e um não pode bloquear nem herdar o seed do outro.)
+  const countRows = await pollDb.select(
+    'SELECT COUNT(*) AS n FROM enquetes WHERE app_id = ?',
+    [appId]
+  );
   if (countRows[0].n > 0) {
-    console.log(`[pollManager] ${countRows[0].n} enquetes carregadas do MySQL`);
+    console.log(`[pollManager] App ${DEFAULT_APP_SLUG}: ${countRows[0].n} enquetes carregadas do MySQL`);
     return;
   }
 
-  // Tabela vazia — tenta migrar do polls.json antigo (se existir e tiver dados)
+  // App sem enquetes — tenta migrar do polls.json antigo (se existir e tiver dados)
   let migrated = false;
   try {
     if (fs.existsSync(DATA_FILE)) {
@@ -258,7 +285,7 @@ async function init() {
     for (const poll of defaults) {
       await insertPoll(poll, appId);
     }
-    console.log('[pollManager] Enquetes padrão criadas no MySQL (0 votos)');
+    console.log(`[pollManager] Enquetes padrão do ${DEFAULT_APP_SLUG} criadas no MySQL (0 votos)`);
   }
 }
 

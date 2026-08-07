@@ -37,133 +37,146 @@ const parser = new Parser({
 const SOURCES = [
   // ── FEEDS RSS DIRETOS (com imagem) ──────────────────────────
   {
-    name:   'GE Fluminense',
-    url:    'https://ge.globo.com/rj/futebol/times/fluminense/feed/',
+    name:   'GE Santos',
+    url:    'https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/feed/',
     color:  '#9E1B32',
     filter: false,
   },
   {
     name:   'Lance!',
-    url:    'https://www.lance.com.br/feed/',
+    url:    'https://www.lance.com.br/santos/feed/',
     color:  '#FF6F00',
-    filter: false,
+    filter: true,
   },
   // ── GOOGLE NEWS ────────────────────────────────────────────
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=Fluminense+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=Santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#9E1B32',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=%22Fluminense+FC%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=%22Santos+FC%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#9E1B32',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=%22Tricolor+Carioca%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=%22Peixe%22+Santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#006442',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=Fluminense+not%C3%ADcias+2026&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=Santos+not%C3%ADcias+2026&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#9E1B32',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:uol.com.br+fluminense&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:uol.com.br+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#9E1B32',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:ge.globo.com+fluminense&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:ge.globo.com+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#006442',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:espn.com.br+fluminense&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:espn.com.br+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#E63946',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:cnnbrasil.com.br+fluminense&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:cnnbrasil.com.br+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#2E7D32',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:terra.com.br+fluminense&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:terra.com.br+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#1565C0',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:lance.com.br+fluminense&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:lance.com.br+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#FF6F00',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:oglobo.globo.com+fluminense&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:oglobo.globo.com+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#9E1B32',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:gazetaesportiva.com+fluminense&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:gazetaesportiva.com+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#880E4F',
-    filter:       false,
+    filter:       true,
     isGoogleNews: true,
   },
 ];
 
-const KEYWORDS = ['fluminense', 'flu', 'tricolor carioca',
-  'fluminense fc', 'nense', 'laranjeiras', 'tricolor das laranjeiras',
-  'fluminense futebol', 'fluminense fc', 'fluzão', 'flusao'];
+const KEYWORDS = ['santos', 'santos fc', 'santos futebol clube',
+  'peixe', 'alvinegro praiano', 'vila belmiro', 'santástico', 'santastico',
+  'meninos da vila', 'urbano caldeira', 'santos-sp', 'santos sp'];
 
 // ─── Filtros de qualidade (mesmos do app) ─────────────────────
-// Nome explícito de OUTROS clubes chamados "Fluminense" (Bahia, Piauí, etc.)
-// que NÃO são o Fluminense Football Club do Rio de Janeiro.
-const OTHER_CLUB_MARKERS = [
-  'fluminense de feira', 'fluminense da feira', 'fluminense feira',
-  'flu de feira', 'fluminense-ba', 'fluminense/ba',
-  'fluminense do piauí', 'fluminense do piaui', 'fluminense de piauí',
-  'fluminense de piaui', 'fluminense-pi', 'fluminense de salvador',
-  'fluminense salvador', 'fluminense esporte clube', 'fluminense ec',
-  'ec fluminense'
+// Nome explícito de OUTROS clubes chamados "Santos" (México, Costa Rica,
+// Angola, etc.) ou de contexto não esportivo (cidade, porto, religião)
+// que NÃO são o Santos Futebol Clube do Brasil.
+const OTHER_SANTOS_MARKERS = [
+  // Outros clubes
+  'santos laguna', 'club santos laguna',
+  'santos de guápiles', 'santos de guapiles', 'santos guápiles', 'santos guapiles',
+  'santos de angola', 'santos angola', 'santos fc de angola',
+  'santos dumont',
+  'santos ec', 'santos esporte clube',
+  'santos moçambique', 'santos mozambique',
+  'santos jamaica',
+  // Contextos não esportivos
+  'porto de santos', 'porto santos',
+  'cidade de santos', 'prefeitura de santos', 'praias de santos',
+  'todos os santos', 'dia de todos os santos',
+  'santos populares', 'santos católicos', 'santos catolicos'
 ];
 
-// Competições/estados onde só existe OUTRO "Fluminense" (o do RJ nunca joga).
-// Só excluem quando o texto NÃO tem termo específico do clube do Rio — evita
-// derrubar notícia do Flu-RJ que só MENCIONA a competição de passagem.
-const OTHER_CLUB_COMPETITION_MARKERS = [
-  'campeonato baiano', 'baianão', 'baianao',
-  'campeonato piauiense', 'copa do nordeste'
+// Competições/estados onde só existe OUTRO "Santos" (o do Brasil nunca joga).
+// Só excluem quando o texto NÃO tem termo específico do clube brasileiro —
+// evita derrubar notícia do Santos que só MENCIONA a competição de passagem.
+const OTHER_SANTOS_COMPETITION_MARKERS = [
+  'liga mx', 'campeonato mexicano', 'concacaf',
+  'campeonato costarriquenho', 'campeonato guatemalteco',
+  'girabola', 'campeonato angolano',
+  'campeonato jamaicano',
+  'campeonato moçambicano', 'campeonato mocambicano'
 ];
 
-// Termos que identificam o Fluminense do Rio de Janeiro.
-const RIO_SPECIFIC_TERMS = [
-  'carioca', 'brasileirão', 'brasileirao', 'libertadores',
-  'sul-americana', 'maracanã', 'maracana', 'laranjeiras',
-  'tricolor carioca', 'série a', 'serie a', 'copa do brasil'
+// Termos que identificam o Santos FC do Brasil.
+const SANTOS_BRASIL_TERMS = [
+  'brasileirão', 'brasileirao', 'libertadores', 'sul-americana',
+  'paulista', 'campeonato paulista', 'vila belmiro',
+  'alvinegro praiano', 'santástico', 'santastico', 'peixe',
+  'urbano caldeira', 'meninos da vila', 'copa do brasil',
+  'série a', 'serie a', 'neymar', 'pelé', 'pele', 'robinho'
 ];
 
 // Domínios duvidosos / irrelevantes + redes sociais (não abrem no WebView)
@@ -183,14 +196,14 @@ function extractHost(url) {
   return host.toLowerCase();
 }
 
-/** true se a notícia é de OUTRO clube chamado Fluminense (não o do RJ) */
-function isOtherFluminense(text) {
+/** true se a notícia é de OUTRO clube chamado Santos (não o do Brasil) */
+function isOtherSantos(text) {
   const lower = String(text || '').toLowerCase();
-  // 1. Nome explícito de outro clube "Fluminense" → sempre exclui
-  if (OTHER_CLUB_MARKERS.some(function (m) { return lower.includes(m); })) return true;
-  // 2. Competição/estado de outro clube → exclui só se não há termo do Flu-RJ
-  const hasRioTerm = RIO_SPECIFIC_TERMS.some(function (t) { return lower.includes(t); });
-  if (!hasRioTerm && OTHER_CLUB_COMPETITION_MARKERS.some(function (m) { return lower.includes(m); })) {
+  // 1. Nome explícito de outro "Santos" / contexto não esportivo → sempre exclui
+  if (OTHER_SANTOS_MARKERS.some(function (m) { return lower.includes(m); })) return true;
+  // 2. Competição de outro "Santos" → exclui só se não há termo do Santos-BR
+  const hasBrazilTerm = SANTOS_BRASIL_TERMS.some(function (t) { return lower.includes(t); });
+  if (!hasBrazilTerm && OTHER_SANTOS_COMPETITION_MARKERS.some(function (m) { return lower.includes(m); })) {
     return true;
   }
   return false;
@@ -277,8 +290,8 @@ async function fetchOne(source) {
     const combined = rawTitle + ' ' + (entry.contentSnippet || '');
     if (source.filter && !isRelevant(combined)) continue;
 
-    // ─── Filtros de qualidade: outros "Fluminense" + links duvidosos ───
-    if (isOtherFluminense(combined)) continue;
+    // ─── Filtros de qualidade: outros "Santos" + links duvidosos ───
+    if (isOtherSantos(combined)) continue;
 
     // Google News: "Título - Nome da Fonte"
     let title      = rawTitle;
@@ -374,18 +387,20 @@ async function fetchOgImage(item) {
 
 // ─── Imagens de fallback por fonte ────────────────────────────
 // Imagens reais e em tamanho adequado — não favicons
+const SANTOS_CREST = 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png/200px-Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png';
+
 const SOURCE_IMAGES = {
-  'GE':               'https://s2-ge.glbimg.com/-6v-8m8PJRH6I6Gm3H6cYHzP7hU=/1200x630/filters:quality(70)/https://s.sde.globo.com/media/organizations/2019/01/01/fluminense-escudo.svg',
-  'Globo Esporte':    'https://s2-ge.glbimg.com/-6v-8m8PJRH6I6Gm3H6cYHzP7hU=/1200x630/filters:quality(70)/https://s.sde.globo.com/media/organizations/2019/01/01/fluminense-escudo.svg',
-  'GE Fluminense':    'https://s2-ge.glbimg.com/-6v-8m8PJRH6I6Gm3H6cYHzP7hU=/1200x630/filters:quality(70)/https://s.sde.globo.com/media/organizations/2019/01/01/fluminense-escudo.svg',
+  'GE':               SANTOS_CREST,
+  'Globo Esporte':    SANTOS_CREST,
+  'GE Santos':        SANTOS_CREST,
   'Lance!':           'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
   'LANCE!':           'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
   'ESPN Brasil':      'https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png&w=1200&h=630&scale=crop&cquality=40&location=origin',
   'CNN Brasil':       'https://conteudo.imguol.com.br/c/esporte/layout/1.0/img/uol-esporte-share.png',
 };
 
-// Imagem padrão: escudo do Fluminense
-const DEFAULT_IMAGE = 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Fluminense_FC_crest.svg/200px-Fluminense_FC_crest.svg.png';
+// Imagem padrão: escudo do Santos FC
+const DEFAULT_IMAGE = SANTOS_CREST;
 
 function getSourceImage(sourceName) {
   if (!sourceName) return DEFAULT_IMAGE;
@@ -432,17 +447,7 @@ function fetchHtmlHead(url, maxBytes, timeout, depth = 0) {
 
 function isRelevant(text) {
   const lower = text.toLowerCase();
-  // "flu" precisa de boundaries para evitar matches parciais (fluxo, fluido, influência)
-  const withBoundaries = lower
-    .replace(/flu/g, ' flu ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return KEYWORDS.some(kw => {
-    if (kw === 'flu') {
-      return withBoundaries.includes(' flu ') || withBoundaries.startsWith('flu ');
-    }
-    return lower.includes(kw);
-  });
+  return KEYWORDS.some(kw => lower.includes(kw));
 }
 
 function isValidImage(url) {
