@@ -176,12 +176,12 @@ app.get('/outras-noticias', async (req, res) => {
 
 /**
  * Identifica o app da requisição: query ?app=slug ou header X-App-Id.
- * Default: 'maissantos' (app atual — sem mudança para o Android).
+ * Default: 'maiscorinthians' (app atual — sem mudança para o Android).
  */
 function resolveAppSlug(req) {
   const fromQuery = req.query && req.query.app;
   const fromHeader = req.headers && req.headers['x-app-id'];
-  const slug = fromQuery || fromHeader || 'maissantos';
+  const slug = fromQuery || fromHeader || 'maiscorinthians';
   return String(slug).trim();
 }
 
@@ -353,7 +353,7 @@ app.get('/enquetes/:id', async (req, res) => {
 // PRÓXIMO JOGO (scraper gratuito — sem API key)
 // ══════════════════════════════════════════════
 
-/** GET /proximo-jogo — Retorna o próximo jogo do Santos */
+/** GET /proximo-jogo — Retorna o próximo jogo do Corinthians */
 app.get('/proximo-jogo', async (req, res) => {
   try {
     const game = await gameScraper.fetchNextGame();

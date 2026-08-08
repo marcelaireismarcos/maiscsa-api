@@ -21,12 +21,12 @@ if (!Promise.allSettled) {
 
 // ─── Configuração das fontes raspadas ──────────────────────────
 const SOURCES = [
-  // ── GE Santos ────────────────────────────────────────────────
-  // Página de notícias do Santos FC no Globo Esporte
+  // ── GE Corinthians ───────────────────────────────────────────
+  // Página de notícias do Corinthians FC no Globo Esporte
   {
-    name:   'GE Santos',
-    url:    'https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/',
-    color:  '#9E1B32',
+    name:   'GE Corinthians',
+    url:    'https://ge.globo.com/futebol/times/corinthians/',
+    color:  '#111111',
     selectors: {
       container: 'a.widget--card, .feed-post-body, .bastian-feed-item',
       title:     '.feed-post-header-title, h2 a, .widget--card__title',
@@ -36,11 +36,11 @@ const SOURCES = [
       imageLazy: 'data-src, data-original-src',
     },
   },
-  // ── Gazeta Esportiva — página do Santos ──────────────────────
+  // ── Gazeta Esportiva — página do Corinthians ─────────────────
   {
     name:   'Gazeta Esportiva',
-    url:    'https://www.gazetaesportiva.com/times/santos/',
-    color:  '#9E1B32',
+    url:    'https://www.gazetaesportiva.com/times/corinthians/',
+    color:  '#111111',
     selectors: {
       container: 'section.interna li.noticia, .lista-noticias article',
       title:     'a',
@@ -53,28 +53,35 @@ const SOURCES = [
       if (!href) return false;
       return href.startsWith('https://www.gazetaesportiva.com/') && href.length > 60;
     },
-    // Filtro por título: só notícias que mencionam o Santos FC
+    // Filtro por título: só notícias que mencionam o Corinthians FC
     titleFilter: function(title) {
       if (!title) return false;
       var lower = title.toLowerCase();
-      // Exclui outros "Santos" (Laguna, Guápiles, Dumont, Angola...) antes de aceitar
-      if (lower.indexOf('santos laguna') !== -1 || lower.indexOf('santos de guápiles') !== -1
-          || lower.indexOf('santos de guapiles') !== -1 || lower.indexOf('santos dumont') !== -1
-          || lower.indexOf('santos de angola') !== -1 || lower.indexOf('santos fc de angola') !== -1) {
+      // Exclui outros "Corinthians" (Corinthian-Casuals, Steamrollers,
+      // Coríntios bíblico, "Corinthian" como adjetivo de Corinto...) antes
+      // de aceitar
+      if (lower.indexOf('corinthian-casuals') !== -1 || lower.indexOf('corinthian casuals') !== -1
+          || lower.indexOf('corinthians steamrollers') !== -1
+          || lower.indexOf('coríntios') !== -1 || lower.indexOf('corintios') !== -1
+          || lower.indexOf('corinthian order') !== -1 || lower.indexOf('corinthian columns') !== -1
+          || lower.indexOf('corinthian spirit') !== -1) {
         return false;
       }
-      return lower.indexOf('santos') !== -1 || lower.indexOf('peixe') !== -1
-          || lower.indexOf('vila belmiro') !== -1 || lower.indexOf('alvinegro praiano') !== -1
-          || lower.indexOf('santástico') !== -1 || lower.indexOf('santastico') !== -1
-          || lower.indexOf('meninos da vila') !== -1 || lower.indexOf('urbano caldeira') !== -1
-          || lower.indexOf('neymar') !== -1 || lower.indexOf('pelé') !== -1
-          || lower.indexOf('pele') !== -1 || lower.indexOf('robinho') !== -1;
+      return lower.indexOf('corinthians') !== -1 || lower.indexOf('timão') !== -1
+          || lower.indexOf('timao') !== -1 || lower.indexOf('sccp') !== -1
+          || lower.indexOf('neo química arena') !== -1 || lower.indexOf('neoquimica arena') !== -1
+          || lower.indexOf('itaquera') !== -1 || lower.indexOf('parque são jorge') !== -1
+          || lower.indexOf('parque sao jorge') !== -1
+          || lower.indexOf('alvinegro do parque são jorge') !== -1
+          || lower.indexOf('alvinegro do parque sao jorge') !== -1
+          || lower.indexOf('fiel torcida') !== -1 || lower.indexOf('corintiano') !== -1
+          || lower.indexOf('corinthiano') !== -1;
     },
   },
-  // ── Lance! Santos ────────────────────────────────────────────
+  // ── Lance! Corinthians ───────────────────────────────────────
   {
     name:   'Lance!',
-    url:    'https://www.lance.com.br/santos/',
+    url:    'https://www.lance.com.br/corinthians/',
     color:  '#FF6F00',
     selectors: {
       container: 'article, .post-item, .card-noticia',
@@ -201,7 +208,7 @@ async function scrapeOne(source) {
     }
     if (!title || title.length < 10) continue;
 
-    // Filtro por título (se definido) — ex: só notícias que mencionam Vitória
+    // Filtro por título (se definido) — ex: só notícias que mencionam Corinthians
     if (source.titleFilter && !source.titleFilter(title)) continue;
 
     // Extrai imagem

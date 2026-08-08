@@ -19,7 +19,7 @@ const parser = new Parser({
   },
 });
 
-// ─── Fontes de futebol GERAL (sem foco no Santos) ────────────────
+// ─── Fontes de futebol GERAL (sem foco no Corinthians) ───────────
 const SOURCES = [
   // Brasileirão Série A
   {
@@ -50,22 +50,27 @@ const SOURCES = [
     name:  'Futebol',
     url:   'https://www.gazetaesportiva.com/feed/',
     color: '#E65100',
-    filter: true, // filtra para excluir notícias do Santos FC
+    filter: true, // filtra para excluir notícias do Corinthians FC
   },
 ];
 
-// Palavras-chave que identificam notícias do SANTOS FC (para excluir)
-const SANTOS_KEYWORDS = [
-  'santos',
-  'santos fc',
-  'santos futebol clube',
-  'peixe',
-  'alvinegro praiano',
-  'vila belmiro',
-  'santástico',
-  'santastico',
-  'meninos da vila',
-  'urbano caldeira'
+// Palavras-chave que identificam notícias do CORINTHIANS FC (para excluir)
+const CORINTHIANS_KEYWORDS = [
+  'corinthians',
+  'corinthians fc',
+  'corinthians futebol clube',
+  'sport club corinthians paulista',
+  'sccp',
+  'timão',
+  'timao',
+  'alvinegro do parque são jorge',
+  'alvinegro do parque sao jorge',
+  'parque são jorge',
+  'parque sao jorge',
+  'neo química arena',
+  'neoquimica arena',
+  'itaquera',
+  'fiel torcida'
 ];
 
 // ─── fetchAll ──────────────────────────────────────────────────
@@ -130,9 +135,9 @@ async function fetchOne(source) {
       sourceName = rawTitle.substring(idx + 3).trim();
     }
 
-    // Exclui notícias do Santos FC — já aparecem no feed principal
+    // Exclui notícias do Corinthians FC — já aparecem no feed principal
     const combined = (title + ' ' + (entry.contentSnippet || '')).toLowerCase();
-    if (isSantosNews(combined)) continue;
+    if (isCorinthiansNews(combined)) continue;
 
     const image = extractImageFromEntry(entry);
     const link  = entry.link || entry.guid || '';
@@ -151,9 +156,9 @@ async function fetchOne(source) {
   return items;
 }
 
-// ─── Verifica se é notícia do Santos FC ──────────────────────────
-function isSantosNews(text) {
-  return SANTOS_KEYWORDS.some(kw => text.includes(kw));
+// ─── Verifica se é notícia do Corinthians FC ─────────────────────
+function isCorinthiansNews(text) {
+  return CORINTHIANS_KEYWORDS.some(kw => text.includes(kw));
 }
 
 // ─── Busca og:image ───────────────────────────────────────────
@@ -173,16 +178,16 @@ async function fetchOgImage(item) {
 }
 
 // ─── Imagens fallback por fonte ───────────────────────────────
-const SANTOS_CREST = 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png/200px-Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png';
+const CORINTHIANS_CREST = 'https://upload.wikimedia.org/wikipedia/fr/thumb/0/08/SC_Corinthians_Paulista_logo.svg/330px-SC_Corinthians_Paulista_logo.svg.png';
 
 const SOURCE_IMAGES = {
-  'Globo Esporte': SANTOS_CREST,
+  'Globo Esporte': CORINTHIANS_CREST,
   'ESPN Brasil':   'https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png&w=1200&h=630&scale=crop&cquality=40&location=origin',
   'Lance!':        'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
   'LANCE!':        'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
   'CNN Brasil':    'https://conteudo.imguol.com.br/c/esporte/layout/1.0/img/uol-esporte-share.png',
 };
-const DEFAULT_IMAGE = SANTOS_CREST;
+const DEFAULT_IMAGE = CORINTHIANS_CREST;
 
 function getSourceImage(sourceName) {
   if (!sourceName) return DEFAULT_IMAGE;

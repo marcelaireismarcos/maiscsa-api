@@ -1,5 +1,5 @@
 /**
- * gameScraper.js — Scraper gratuito do próximo jogo do Santos.
+ * gameScraper.js — Scraper gratuito do próximo jogo do Corinthians.
  *
  * Fonte: placardefutebol.com.br (HTML estático, sem JS, sem API key)
  * Cache de 30 min via NodeCache.
@@ -18,7 +18,7 @@ const USER_AGENT =
   '(KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
 
 /**
- * Busca o próximo jogo do Santos no placardefutebol.com.br.
+ * Busca o próximo jogo do Corinthians no placardefutebol.com.br.
  * Resultado é cacheado por 30 min.
  */
 async function fetchNextGame() {
@@ -36,13 +36,13 @@ async function fetchNextGame() {
 
 /**
  * Scrape do placardefutebol.com.br.
- * URL: https://www.placardefutebol.com.br/time/santos/proximos-jogos
+ * URL: https://www.placardefutebol.com.br/time/corinthians/proximos-jogos
  *
  * Estrutura atual do HTML (jul/2026):
  *   <a class="match__lg" href="...">
  *     <div class="match__lg_card">
  *       <div class="match__lg_card--league">Campeonato Brasileiro</div>
- *       <div class="match__lg_card--ht-name text">Santos</div>
+ *       <div class="match__lg_card--ht-name text">Corinthians</div>
  *       <div class="match__lg_card--at-name text">Palmeiras</div>
  *       <div class="match__lg_card--ht-logo">...</div>
  *       <div class="match__lg_card--at-logo">...</div>
@@ -53,7 +53,7 @@ async function fetchNextGame() {
  *   </a>
  */
 async function scrapePlacarFutebol() {
-  const url = 'https://www.placardefutebol.com.br/time/santos/proximos-jogos';
+  const url = 'https://www.placardefutebol.com.br/time/corinthians/proximos-jogos';
   const { data: html } = await axios.get(url, {
     headers: { 'User-Agent': USER_AGENT },
     timeout: 10000,
@@ -79,10 +79,10 @@ async function scrapePlacarFutebol() {
     if (homeLogo.startsWith('//')) homeLogo = 'https:' + homeLogo;
     if (awayLogo.startsWith('//')) awayLogo = 'https:' + awayLogo;
 
-    // Verifica se o Santos está envolvido
-    const homeIsSantos = /santos/i.test(homeName);
-    const awayIsSantos = /santos/i.test(awayName);
-    if (!homeIsSantos && !awayIsSantos) return;
+    // Verifica se o Corinthians está envolvido
+    const homeIsCorinthians = /corinthians|timão|timao/i.test(homeName);
+    const awayIsCorinthians = /corinthians|timão|timao/i.test(awayName);
+    if (!homeIsCorinthians && !awayIsCorinthians) return;
 
     // Extrai data e horário do texto "SÁB, 15/08\n16:30" ou "amanhã\n17:30"
     let dateStr = '';

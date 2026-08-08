@@ -37,146 +37,144 @@ const parser = new Parser({
 const SOURCES = [
   // ── FEEDS RSS DIRETOS (com imagem) ──────────────────────────
   {
-    name:   'GE Santos',
-    url:    'https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/feed/',
-    color:  '#9E1B32',
+    name:   'GE Corinthians',
+    url:    'https://ge.globo.com/futebol/times/corinthians/feed/',
+    color:  '#111111',
     filter: false,
   },
   {
     name:   'Lance!',
-    url:    'https://www.lance.com.br/santos/feed/',
+    url:    'https://www.lance.com.br/corinthians/feed/',
     color:  '#FF6F00',
     filter: true,
   },
   // ── GOOGLE NEWS ────────────────────────────────────────────
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=Santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
-    color:        '#9E1B32',
+    url:          'https://news.google.com/rss/search?q=Corinthians+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=%22Santos+FC%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
-    color:        '#9E1B32',
+    url:          'https://news.google.com/rss/search?q=%22Corinthians+FC%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=%22Peixe%22+Santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
-    color:        '#006442',
+    url:          'https://news.google.com/rss/search?q=%22Tim%C3%A3o%22+Corinthians+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    color:        '#000000',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=Santos+not%C3%ADcias+2026&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
-    color:        '#9E1B32',
+    url:          'https://news.google.com/rss/search?q=Corinthians+not%C3%ADcias+2026&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:uol.com.br+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
-    color:        '#9E1B32',
+    url:          'https://news.google.com/rss/search?q=site:uol.com.br+corinthians+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:ge.globo.com+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
-    color:        '#006442',
+    url:          'https://news.google.com/rss/search?q=site:ge.globo.com+corinthians+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    color:        '#000000',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:espn.com.br+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:espn.com.br+corinthians+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#E63946',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:cnnbrasil.com.br+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:cnnbrasil.com.br+corinthians+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#2E7D32',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:terra.com.br+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:terra.com.br+corinthians+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#1565C0',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:lance.com.br+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:lance.com.br+corinthians+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#FF6F00',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:oglobo.globo.com+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
-    color:        '#9E1B32',
+    url:          'https://news.google.com/rss/search?q=site:oglobo.globo.com+corinthians+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:gazetaesportiva.com+santos+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:gazetaesportiva.com+corinthians+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#880E4F',
     filter:       true,
     isGoogleNews: true,
   },
 ];
 
-const KEYWORDS = ['santos', 'santos fc', 'santos futebol clube',
-  'peixe', 'alvinegro praiano', 'vila belmiro', 'santástico', 'santastico',
-  'meninos da vila', 'urbano caldeira', 'santos-sp', 'santos sp'];
+const KEYWORDS = ['corinthians', 'corinthians fc', 'corinthians futebol clube',
+  'sport club corinthians paulista', 'sccp', 'timão', 'timao',
+  'alvinegro do parque são jorge', 'alvinegro do parque sao jorge',
+  'parque são jorge', 'parque sao jorge', 'neo química arena',
+  'neoquimica arena', 'itaquera', 'fiel torcida',
+  'corinthians-sp', 'corinthians sp'];
 
 // ─── Filtros de qualidade (mesmos do app) ─────────────────────
-// Nome explícito de OUTROS clubes chamados "Santos" (México, Costa Rica,
-// Angola, etc.) ou de contexto não esportivo (cidade, porto, religião)
-// que NÃO são o Santos Futebol Clube do Brasil.
-const OTHER_SANTOS_MARKERS = [
-  // Outros clubes
-  'santos laguna', 'club santos laguna',
-  'santos de guápiles', 'santos de guapiles', 'santos guápiles', 'santos guapiles',
-  'santos de angola', 'santos angola', 'santos fc de angola',
-  'santos dumont',
-  'santos ec', 'santos esporte clube',
-  'santos moçambique', 'santos mozambique',
-  'santos jamaica',
+// Nome explícito de OUTROS clubes chamados "Corinthians" (Corinthian-Casuals
+// da Inglaterra, Corinthians Steamrollers da NFL antiga, etc.) ou de contexto
+// não esportivo ("Corinthian" como adjetivo da cidade grega de Corinto,
+// livro bíblico "Coríntios") que NÃO são o Corinthians FC do Brasil.
+const OTHER_CORINTHIANS_MARKERS = [
+  // Outros clubes/times
+  'corinthian-casuals', 'corinthian casuals',
+  'corinthians steamrollers',
   // Contextos não esportivos
-  'porto de santos', 'porto santos',
-  'cidade de santos', 'prefeitura de santos', 'praias de santos',
-  'todos os santos', 'dia de todos os santos',
-  'santos populares', 'santos católicos', 'santos catolicos'
+  'coríntios', 'corintios',
+  'corinthian order', 'corinthian columns', 'corinthian column',
+  'corinthian capital', 'corinthian spirit',
+  'corinthian bronze', 'corinthian helmet'
 ];
 
-// Competições/estados onde só existe OUTRO "Santos" (o do Brasil nunca joga).
-// Só excluem quando o texto NÃO tem termo específico do clube brasileiro —
-// evita derrubar notícia do Santos que só MENCIONA a competição de passagem.
-const OTHER_SANTOS_COMPETITION_MARKERS = [
-  'liga mx', 'campeonato mexicano', 'concacaf',
-  'campeonato costarriquenho', 'campeonato guatemalteco',
-  'girabola', 'campeonato angolano',
-  'campeonato jamaicano',
-  'campeonato moçambicano', 'campeonato mocambicano'
+// Competições/estados onde só existe OUTRO "Corinthians" (o do Brasil nunca
+// joga). Só excluem quando o texto NÃO tem termo específico do clube
+// brasileiro — evita derrubar notícia do Corinthians que só MENCIONA a
+// competição de passagem.
+const OTHER_CORINTHIANS_COMPETITION_MARKERS = [
+  'isthmian league', 'southern combination', 'national league south'
 ];
 
-// Termos que identificam o Santos FC do Brasil.
-const SANTOS_BRASIL_TERMS = [
+// Termos que identificam o Corinthians FC do Brasil.
+const CORINTHIANS_BRASIL_TERMS = [
   'brasileirão', 'brasileirao', 'libertadores', 'sul-americana',
-  'paulista', 'campeonato paulista', 'vila belmiro',
-  'alvinegro praiano', 'santástico', 'santastico', 'peixe',
-  'urbano caldeira', 'meninos da vila', 'copa do brasil',
-  'série a', 'serie a', 'neymar', 'pelé', 'pele', 'robinho'
+  'paulista', 'campeonato paulista', 'neo química arena', 'neoquimica arena',
+  'neo-quimica arena', 'itaquera', 'parque são jorge', 'parque sao jorge',
+  'sccp', 'timão', 'timao', 'alvinegro do parque são jorge',
+  'alvinegro do parque sao jorge', 'copa do brasil',
+  'série a', 'serie a', 'fiel torcida', 'corinthians',
+  'corintiano', 'corinthiano'
 ];
 
 // Domínios duvidosos / irrelevantes + redes sociais (não abrem no WebView)
@@ -196,14 +194,14 @@ function extractHost(url) {
   return host.toLowerCase();
 }
 
-/** true se a notícia é de OUTRO clube chamado Santos (não o do Brasil) */
-function isOtherSantos(text) {
+/** true se a notícia é de OUTRO clube chamado Corinthians (não o do Brasil) */
+function isOtherCorinthians(text) {
   const lower = String(text || '').toLowerCase();
-  // 1. Nome explícito de outro "Santos" / contexto não esportivo → sempre exclui
-  if (OTHER_SANTOS_MARKERS.some(function (m) { return lower.includes(m); })) return true;
-  // 2. Competição de outro "Santos" → exclui só se não há termo do Santos-BR
-  const hasBrazilTerm = SANTOS_BRASIL_TERMS.some(function (t) { return lower.includes(t); });
-  if (!hasBrazilTerm && OTHER_SANTOS_COMPETITION_MARKERS.some(function (m) { return lower.includes(m); })) {
+  // 1. Nome explícito de outro "Corinthians" / contexto não esportivo → sempre exclui
+  if (OTHER_CORINTHIANS_MARKERS.some(function (m) { return lower.includes(m); })) return true;
+  // 2. Competição de outro "Corinthians" → exclui só se não há termo do Corinthians-BR
+  const hasBrazilTerm = CORINTHIANS_BRASIL_TERMS.some(function (t) { return lower.includes(t); });
+  if (!hasBrazilTerm && OTHER_CORINTHIANS_COMPETITION_MARKERS.some(function (m) { return lower.includes(m); })) {
     return true;
   }
   return false;
@@ -290,8 +288,8 @@ async function fetchOne(source) {
     const combined = rawTitle + ' ' + (entry.contentSnippet || '');
     if (source.filter && !isRelevant(combined)) continue;
 
-    // ─── Filtros de qualidade: outros "Santos" + links duvidosos ───
-    if (isOtherSantos(combined)) continue;
+    // ─── Filtros de qualidade: outros "Corinthians" + links duvidosos ───
+    if (isOtherCorinthians(combined)) continue;
 
     // Google News: "Título - Nome da Fonte"
     let title      = rawTitle;
@@ -387,20 +385,20 @@ async function fetchOgImage(item) {
 
 // ─── Imagens de fallback por fonte ────────────────────────────
 // Imagens reais e em tamanho adequado — não favicons
-const SANTOS_CREST = 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png/200px-Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png';
+const CORINTHIANS_CREST = 'https://upload.wikimedia.org/wikipedia/fr/thumb/0/08/SC_Corinthians_Paulista_logo.svg/330px-SC_Corinthians_Paulista_logo.svg.png';
 
 const SOURCE_IMAGES = {
-  'GE':               SANTOS_CREST,
-  'Globo Esporte':    SANTOS_CREST,
-  'GE Santos':        SANTOS_CREST,
+  'GE':               CORINTHIANS_CREST,
+  'Globo Esporte':    CORINTHIANS_CREST,
+  'GE Corinthians':   CORINTHIANS_CREST,
   'Lance!':           'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
   'LANCE!':           'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
   'ESPN Brasil':      'https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png&w=1200&h=630&scale=crop&cquality=40&location=origin',
   'CNN Brasil':       'https://conteudo.imguol.com.br/c/esporte/layout/1.0/img/uol-esporte-share.png',
 };
 
-// Imagem padrão: escudo do Santos FC
-const DEFAULT_IMAGE = SANTOS_CREST;
+// Imagem padrão: escudo do Corinthians FC
+const DEFAULT_IMAGE = CORINTHIANS_CREST;
 
 function getSourceImage(sourceName) {
   if (!sourceName) return DEFAULT_IMAGE;
