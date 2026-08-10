@@ -21,11 +21,11 @@ if (!Promise.allSettled) {
 
 // ─── Configuração das fontes raspadas ──────────────────────────
 const SOURCES = [
-  // ── GE Corinthians ───────────────────────────────────────────
-  // Página de notícias do Corinthians FC no Globo Esporte
+  // ── GE Cruzeiro ──────────────────────────────────────────────
+  // Página de notícias do Cruzeiro EC no Globo Esporte
   {
-    name:   'GE Corinthians',
-    url:    'https://ge.globo.com/futebol/times/corinthians/',
+    name:   'GE Cruzeiro',
+    url:    'https://ge.globo.com/futebol/times/cruzeiro/',
     color:  '#111111',
     selectors: {
       container: 'a.widget--card, .feed-post-body, .bastian-feed-item',
@@ -36,10 +36,10 @@ const SOURCES = [
       imageLazy: 'data-src, data-original-src',
     },
   },
-  // ── Gazeta Esportiva — página do Corinthians ─────────────────
+  // ── Gazeta Esportiva — página do Cruzeiro ────────────────────
   {
     name:   'Gazeta Esportiva',
-    url:    'https://www.gazetaesportiva.com/times/corinthians/',
+    url:    'https://www.gazetaesportiva.com/times/cruzeiro/',
     color:  '#111111',
     selectors: {
       container: 'section.interna li.noticia, .lista-noticias article',
@@ -53,35 +53,32 @@ const SOURCES = [
       if (!href) return false;
       return href.startsWith('https://www.gazetaesportiva.com/') && href.length > 60;
     },
-    // Filtro por título: só notícias que mencionam o Corinthians FC
+    // Filtro por título: só notícias que mencionam o Cruzeiro EC
     titleFilter: function(title) {
       if (!title) return false;
       var lower = title.toLowerCase();
-      // Exclui outros "Corinthians" (Corinthian-Casuals, Steamrollers,
-      // Coríntios bíblico, "Corinthian" como adjetivo de Corinto...) antes
-      // de aceitar
-      if (lower.indexOf('corinthian-casuals') !== -1 || lower.indexOf('corinthian casuals') !== -1
-          || lower.indexOf('corinthians steamrollers') !== -1
-          || lower.indexOf('coríntios') !== -1 || lower.indexOf('corintios') !== -1
-          || lower.indexOf('corinthian order') !== -1 || lower.indexOf('corinthian columns') !== -1
-          || lower.indexOf('corinthian spirit') !== -1) {
+      // Exclui outros "Cruzeiro" (Cruzeiro Futebol Clube de Brasília/SP,
+      // Esporte Clube Cruzeiro de Porto Alegre, Cruzeiro do Sul, navio de
+      // cruzeiro, moeda antiga...) antes de aceitar
+      if (lower.indexOf('cruzeiro futebol clube') !== -1
+          || lower.indexOf('esporte clube cruzeiro') !== -1
+          || lower.indexOf('cruzeiro do sul') !== -1
+          || lower.indexOf('cruzeiro marítimo') !== -1 || lower.indexOf('cruzeiro maritimo') !== -1
+          || lower.indexOf('navio de cruzeiro') !== -1 || lower.indexOf('cruzeiro de navio') !== -1) {
         return false;
       }
-      return lower.indexOf('corinthians') !== -1 || lower.indexOf('timão') !== -1
-          || lower.indexOf('timao') !== -1 || lower.indexOf('sccp') !== -1
-          || lower.indexOf('neo química arena') !== -1 || lower.indexOf('neoquimica arena') !== -1
-          || lower.indexOf('itaquera') !== -1 || lower.indexOf('parque são jorge') !== -1
-          || lower.indexOf('parque sao jorge') !== -1
-          || lower.indexOf('alvinegro do parque são jorge') !== -1
-          || lower.indexOf('alvinegro do parque sao jorge') !== -1
-          || lower.indexOf('fiel torcida') !== -1 || lower.indexOf('corintiano') !== -1
-          || lower.indexOf('corinthiano') !== -1;
+      return lower.indexOf('cruzeiro') !== -1 || lower.indexOf('raposa') !== -1
+          || lower.indexOf('raposas') !== -1 || lower.indexOf('cabuloso') !== -1
+          || lower.indexOf('toca da raposa') !== -1 || lower.indexOf('mundo azul') !== -1
+          || lower.indexOf('nação azul') !== -1 || lower.indexOf('nacao azul') !== -1
+          || lower.indexOf('belo horizonte') !== -1 || lower.indexOf('mineirão') !== -1
+          || lower.indexOf('mineirao') !== -1;
     },
   },
-  // ── Lance! Corinthians ───────────────────────────────────────
+  // ── Lance! Cruzeiro ──────────────────────────────────────────
   {
     name:   'Lance!',
-    url:    'https://www.lance.com.br/corinthians/',
+    url:    'https://www.lance.com.br/cruzeiro/',
     color:  '#FF6F00',
     selectors: {
       container: 'article, .post-item, .card-noticia',
@@ -208,7 +205,7 @@ async function scrapeOne(source) {
     }
     if (!title || title.length < 10) continue;
 
-    // Filtro por título (se definido) — ex: só notícias que mencionam Corinthians
+    // Filtro por título (se definido) — ex: só notícias que mencionam Cruzeiro
     if (source.titleFilter && !source.titleFilter(title)) continue;
 
     // Extrai imagem

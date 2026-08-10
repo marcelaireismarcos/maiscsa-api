@@ -19,7 +19,7 @@ const parser = new Parser({
   },
 });
 
-// ─── Fontes de futebol GERAL (sem foco no Corinthians) ───────────
+// ─── Fontes de futebol GERAL (sem foco no Cruzeiro) ───────────
 const SOURCES = [
   // Brasileirão Série A
   {
@@ -50,27 +50,27 @@ const SOURCES = [
     name:  'Futebol',
     url:   'https://www.gazetaesportiva.com/feed/',
     color: '#E65100',
-    filter: true, // filtra para excluir notícias do Corinthians FC
+    filter: true, // filtra para excluir notícias do Cruzeiro EC
   },
 ];
 
-// Palavras-chave que identificam notícias do CORINTHIANS FC (para excluir)
-const CORINTHIANS_KEYWORDS = [
-  'corinthians',
-  'corinthians fc',
-  'corinthians futebol clube',
-  'sport club corinthians paulista',
-  'sccp',
-  'timão',
-  'timao',
-  'alvinegro do parque são jorge',
-  'alvinegro do parque sao jorge',
-  'parque são jorge',
-  'parque sao jorge',
-  'neo química arena',
-  'neoquimica arena',
-  'itaquera',
-  'fiel torcida'
+// Palavras-chave que identificam notícias do CRUZEIRO EC (para excluir)
+const CRUZEIRO_KEYWORDS = [
+  'cruzeiro',
+  'cruzeiro ec',
+  'cruzeiro esporte clube',
+  'cruzeiro-mg',
+  'cruzeiro mg',
+  'raposa',
+  'raposas',
+  'cabuloso',
+  'toca da raposa',
+  'mundo azul',
+  'nação azul',
+  'nacao azul',
+  'belo horizonte',
+  'mineirão',
+  'mineirao'
 ];
 
 // ─── fetchAll ──────────────────────────────────────────────────
@@ -135,9 +135,9 @@ async function fetchOne(source) {
       sourceName = rawTitle.substring(idx + 3).trim();
     }
 
-    // Exclui notícias do Corinthians FC — já aparecem no feed principal
+    // Exclui notícias do Cruzeiro EC — já aparecem no feed principal
     const combined = (title + ' ' + (entry.contentSnippet || '')).toLowerCase();
-    if (isCorinthiansNews(combined)) continue;
+    if (isCruzeiroNews(combined)) continue;
 
     const image = extractImageFromEntry(entry);
     const link  = entry.link || entry.guid || '';
@@ -156,9 +156,9 @@ async function fetchOne(source) {
   return items;
 }
 
-// ─── Verifica se é notícia do Corinthians FC ─────────────────────
-function isCorinthiansNews(text) {
-  return CORINTHIANS_KEYWORDS.some(kw => text.includes(kw));
+// ─── Verifica se é notícia do Cruzeiro EC ────────────────────────
+function isCruzeiroNews(text) {
+  return CRUZEIRO_KEYWORDS.some(kw => text.includes(kw));
 }
 
 // ─── Busca og:image ───────────────────────────────────────────
@@ -171,23 +171,23 @@ async function fetchOgImage(item) {
     const m = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)
            || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i)
            || html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
-    if (m && m[1] && m[1].startsWith('http') && !m[1].startsWith('data:')) {
+    if (m && isValidImage(m[1])) {
       item.image = m[1];
     }
   } catch (_) {}
 }
 
 // ─── Imagens fallback por fonte ───────────────────────────────
-const CORINTHIANS_CREST = 'https://upload.wikimedia.org/wikipedia/fr/thumb/0/08/SC_Corinthians_Paulista_logo.svg/330px-SC_Corinthians_Paulista_logo.svg.png';
+const CRUZEIRO_CREST = 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Cruzeiro_Esporte_Clube_%28logo%29.svg/330px-Cruzeiro_Esporte_Clube_%28logo%29.svg.png';
 
 const SOURCE_IMAGES = {
-  'Globo Esporte': CORINTHIANS_CREST,
+  'Globo Esporte': CRUZEIRO_CREST,
   'ESPN Brasil':   'https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png&w=1200&h=630&scale=crop&cquality=40&location=origin',
   'Lance!':        'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
   'LANCE!':        'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
   'CNN Brasil':    'https://conteudo.imguol.com.br/c/esporte/layout/1.0/img/uol-esporte-share.png',
 };
-const DEFAULT_IMAGE = CORINTHIANS_CREST;
+const DEFAULT_IMAGE = CRUZEIRO_CREST;
 
 function getSourceImage(sourceName) {
   if (!sourceName) return DEFAULT_IMAGE;
@@ -199,15 +199,23 @@ function getSourceImage(sourceName) {
 }
 
 // ─── Helpers ──────────────────────────────────────────────────
+function isValidImage(url) {
+  if (!url || !url.startsWith('http') || url.startsWith('data:')) return false;
+  // Não é imagem da notícia: pixels de rastreamento e emojis do WordPress (s.w.org)
+  if (url.includes('1x1') || url.includes('pixel') || url.includes('spacer')) return false;
+  if (url.includes('s.w.org') || url.includes('/emoji/')) return false;
+  return true;
+}
+
 function extractImageFromEntry(entry) {
   const mc = entry.mediaContent;
-  if (mc) { const u = mc?.['$']?.url || mc?.url; if (u && u.startsWith('http')) return u; }
+  if (mc) { const u = mc?.['$']?.url || mc?.url; if (isValidImage(u)) return u; }
   const mt = entry.mediaThumbnail;
-  if (mt) { const u = mt?.['$']?.url || mt?.url; if (u && u.startsWith('http')) return u; }
+  if (mt) { const u = mt?.['$']?.url || mt?.url; if (isValidImage(u)) return u; }
   const enc = entry.enclosure;
-  if (enc) { const u = enc?.url || enc?.['$']?.url; if (u && u.startsWith('http')) return u; }
+  if (enc) { const u = enc?.url || enc?.['$']?.url; if (isValidImage(u)) return u; }
   const html = entry.contentEncoded || entry['content:encoded'] || entry.content || '';
-  if (html) { const m = html.match(/<img[^>]+src=["']([^"']+)["']/i); if (m) return m[1]; }
+  if (html) { const m = html.match(/<img[^>]+src=["']([^"']+)["']/i); if (m && isValidImage(m[1])) return m[1]; }
   return null;
 }
 

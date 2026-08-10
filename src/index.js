@@ -96,7 +96,7 @@ app.get('/debug', async (req, res) => {
   }
 });
 
-// Endpoint de notícias do Vitória-BA
+// Endpoint de notícias do Cruzeiro EC
 app.get('/noticias', async (req, res) => {
   const limit = Math.min(parseInt(req.query.limit) || 50, 100);
 
@@ -139,7 +139,7 @@ app.get('/noticias', async (req, res) => {
   }
 });
 
-// ─── Endpoint: Outras notícias (futebol geral, sem Vitória-BA) ───
+// ─── Endpoint: Outras notícias (futebol geral, sem Cruzeiro) ───
 app.get('/outras-noticias', async (req, res) => {
   const limit = Math.min(parseInt(req.query.limit) || 50, 100);
 
@@ -176,12 +176,12 @@ app.get('/outras-noticias', async (req, res) => {
 
 /**
  * Identifica o app da requisição: query ?app=slug ou header X-App-Id.
- * Default: 'maiscorinthians' (app atual — sem mudança para o Android).
+ * Default: 'maiscruzeiro' (app atual — sem mudança para o Android).
  */
 function resolveAppSlug(req) {
   const fromQuery = req.query && req.query.app;
   const fromHeader = req.headers && req.headers['x-app-id'];
-  const slug = fromQuery || fromHeader || 'maiscorinthians';
+  const slug = fromQuery || fromHeader || 'maiscruzeiro';
   return String(slug).trim();
 }
 
@@ -353,7 +353,7 @@ app.get('/enquetes/:id', async (req, res) => {
 // PRÓXIMO JOGO (scraper gratuito — sem API key)
 // ══════════════════════════════════════════════
 
-/** GET /proximo-jogo — Retorna o próximo jogo do Corinthians */
+/** GET /proximo-jogo — Retorna o próximo jogo do Cruzeiro */
 app.get('/proximo-jogo', async (req, res) => {
   try {
     const game = await gameScraper.fetchNextGame();
