@@ -198,6 +198,78 @@ As requisições seguintes são instantâneas.
 Para evitar hibernação, você pode usar um serviço gratuito como
 [UptimeRobot](https://uptimerobot.com) para pingar `/health` a cada 14 minutos.
 
+## Placar ao vivo + notificações de gol (OneSignal)
+
+O servidor monitora o jogo do Atlético-GO em andamento e envia push quando
+acontece algo relevante:
+
+- 🔴 **Começo do jogo**
+- ⚽ **Gol** (do Atlético-GO ou do adversário, com o minuto)
+- ⏸️ **Intervalo** e ▶️ **2º tempo**
+- 🏁 **Fim de jogo** com o placar final
+
+### Como funciona
+
+- A cada `LIVE_POLL_INTERVAL_S` (padrão **60s**) o servidor consulta o
+  [placardefutebol.com.br/jogos-em-andamento](https://www.placardefutebol.com.br/jogos-em-andamento)
+  (grátis, sem API key) e compara o placar com a checagem anterior — se algum
+  lado aumentou, é gol.
+- Sem jogo ao vivo, o polling cai para `LIVE_IDLE_INTERVAL_S` (padrão **10 min**)
+  e volta a 60s dentro da janela do próximo jogo (2h antes → 3h depois).
+- O estado resiste a restart do Render (arquivo `data/liveScoreState.json`);
+  ao voltar no meio de um jogo, o servidor só "ancora" o placar sem mandar
+  gols antigos.
+- Tudo é *fail-open*: sem chave do OneSignal, com o site fora do ar ou com
+  erro de rede, o servidor segue de pé — o push é apenas registrado no log.
+
+### Variáveis de ambiente (obrigatórias para o push)
+
+| Variável | Descrição |
+|---|---|
+| `ONESIGNAL_APP_ID` | App ID do OneSignal (Dashboard → Settings → Keys & IDs) |
+| `ONESIGNAL_REST_API_KEY` | REST API Key do OneSignal (mesmo local) |
+| `LIVE_SCORE_ENABLED` | `false` desliga o monitor (padrão: ligado) |
+| `LIVE_POLL_INTERVAL_S` | Intervalo com jogo ao vivo (padrão `60`) |
+| `LIVE_IDLE_INTERVAL_S` | Intervalo sem jogo (padrão `600`) |
+
+O **App ID** é o mesmo já usado pelo app Android (`id_onesignal` no
+`strings.xml`). Para pegar a **REST API Key**: OneSignal Dashboard → **Settings** →
+**Keys & IDs** → copie "REST API Key" e cole no Render (Settings → Environment).
+
+### Endpoints
+
+```
+GET /placar-ao-vivo         — jogo ao vivo atual (usado pelo app)
+GET /placar-ao-vivo/check   — força uma checagem imediata (debug)
+```
+
+Resposta com jogo ao vivo (mesmo formato do `/proximo-jogo` + placar):
+
+```json
+{
+  "success": true,
+  "live": true,
+  "fixture": {
+    "homeTeam": "Atlético-GO", "awayTeam": "Vila Nova",
+    "homeGoals": 1, "awayGoals": 0,
+    "status": "1H", "statusLabel": "37'", "minute": 37,
+    "timestamp": 1786820400, "room": "cor_1786820400",
+    "atleticoIsHome": true, "competition": "Campeonato Brasileiro - Série B",
+    "round": "22ª Rodada", "venue": "Serra Dourada (Goiânia, GO)",
+    "homeLogo": "...", "awayLogo": "..."
+  }
+}
+```
+
+Sem jogo ao vivo: `{ "success": true, "live": false }`.
+
+### Deep link das notificações (abre o app no lugar certo)
+
+As notificações de **gol** levam direto ao chat da partida
+(`maisatleticogo://chat/cor_<timestamp>`); começo/intervalo/2º tempo/fim abrem
+o feed com o card ao vivo (`maisatleticogo://live`). O app Android já
+interpreta esses dois formatos (ver `Principal.handleNotificationDeepLink()`).
+
 ## Resolução de links do Google News + descarte de artigos removidos
 
 Os links do Google News RSS (`news.google.com/rss/articles/CBMi...`) mudaram o

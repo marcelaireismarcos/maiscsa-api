@@ -17,6 +17,7 @@ const outrasFetcher = require('./fetchers/outrasFetcher');
 const newsScraper   = require('./fetchers/newsScraper');
 const pollManager   = require('./pollManager');
 const gameScraper   = require('./fetchers/gameScraper');
+const liveScore     = require('./liveScore');
 
 const app   = express();
 const cache = new NodeCache({ stdTTL: 300 }); // cache 5 minutos
@@ -96,7 +97,7 @@ app.get('/debug', async (req, res) => {
   }
 });
 
-// Endpoint de notícias do Cruzeiro EC
+// Endpoint de notícias do Atlético-GO
 app.get('/noticias', async (req, res) => {
   const limit = Math.min(parseInt(req.query.limit) || 50, 100);
 
@@ -139,7 +140,7 @@ app.get('/noticias', async (req, res) => {
   }
 });
 
-// ─── Endpoint: Outras notícias (futebol geral, sem Cruzeiro) ───
+// ─── Endpoint: Outras notícias (futebol geral, sem Atlético-GO) ───
 app.get('/outras-noticias', async (req, res) => {
   const limit = Math.min(parseInt(req.query.limit) || 50, 100);
 
@@ -176,12 +177,12 @@ app.get('/outras-noticias', async (req, res) => {
 
 /**
  * Identifica o app da requisição: query ?app=slug ou header X-App-Id.
- * Default: 'maiscruzeiro' (app atual — sem mudança para o Android).
+ * Default: 'maisatleticogo' (app atual — sem mudança para o Android).
  */
 function resolveAppSlug(req) {
   const fromQuery = req.query && req.query.app;
   const fromHeader = req.headers && req.headers['x-app-id'];
-  const slug = fromQuery || fromHeader || 'maiscruzeiro';
+  const slug = fromQuery || fromHeader || 'maisatleticogo';
   return String(slug).trim();
 }
 
@@ -353,7 +354,7 @@ app.get('/enquetes/:id', async (req, res) => {
 // PRÓXIMO JOGO (scraper gratuito — sem API key)
 // ══════════════════════════════════════════════
 
-/** GET /proximo-jogo — Retorna o próximo jogo do Cruzeiro */
+/** GET /proximo-jogo — Retorna o próximo jogo do Atlético-GO */
 app.get('/proximo-jogo', async (req, res) => {
   try {
     const game = await gameScraper.fetchNextGame();
@@ -377,6 +378,58 @@ app.get('/proximo-jogo', async (req, res) => {
 app.get('/proximo-jogo/clear-cache', (req, res) => {
   gameScraper.clearCache();
   res.json({ ok: true, message: 'Cache do próximo jogo limpo.' });
+});
+
+// ══════════════════════════════════════════════
+// PLACAR AO VIVO + NOTIFICAÇÕES DE GOL (OneSignal)
+// ══════════════════════════════════════════════
+
+/**
+ * GET /placar-ao-vivo — Jogo ao vivo do Atlético-GO (usado pelo app).
+ * Resposta com o mesmo formato do /proximo-jogo + placar, minuto, status,
+ * room do chat e atleticoIsHome. Se não houver jogo ao vivo: { live: false }.
+ */
+app.get('/placar-ao-vivo', async (req, res) => {
+  try {
+    const match = await liveScore.getSnapshot();
+    if (!match) {
+      return res.json({ success: true, live: false });
+    }
+    res.json({
+      success: true,
+      live: true,
+      fixture: {
+        homeTeam:     match.homeTeam,
+        awayTeam:     match.awayTeam,
+        homeLogo:     match.homeLogo,
+        awayLogo:     match.awayLogo,
+        competition:  match.competition,
+        round:        match.round,
+        venue:        match.venue,
+        timestamp:    match.timestamp,
+        status:       match.status,
+        statusLabel:  match.statusLabel,
+        minute:       match.minute,
+        homeGoals:    match.homeGoals,
+        awayGoals:    match.awayGoals,
+        atleticoIsHome: !!match.atleticoIsHome,
+        room:         match.room || '',
+      },
+    });
+  } catch (err) {
+    console.error('[placar-ao-vivo] Erro:', err.message);
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+/** GET /placar-ao-vivo/check — força uma checagem imediata (debug) */
+app.get('/placar-ao-vivo/check', async (req, res) => {
+  try {
+    const match = await liveScore.checkOnce();
+    res.json({ success: true, live: !!match });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
 });
 
 const PORT = process.env.PORT || 3000;
@@ -406,3 +459,6 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log(`API na porta ${PORT}`);
 });
 initPollsWithRetry();
+
+// Monitor de placar ao vivo + notificações de gol (fail-open, nunca derruba o servidor)
+liveScore.start();

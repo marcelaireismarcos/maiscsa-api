@@ -1,5 +1,5 @@
 /**
- * gameScraper.js — Scraper gratuito do próximo jogo do Cruzeiro.
+ * gameScraper.js — Scraper gratuito do próximo jogo do Atlético-GO.
  *
  * Fonte: placardefutebol.com.br (HTML estático, sem JS, sem API key)
  * Cache de 30 min via NodeCache.
@@ -18,7 +18,7 @@ const USER_AGENT =
   '(KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
 
 /**
- * Busca o próximo jogo do Cruzeiro no placardefutebol.com.br.
+ * Busca o próximo jogo do Atlético-GO no placardefutebol.com.br.
  * Resultado é cacheado por 30 min.
  */
 async function fetchNextGame() {
@@ -36,24 +36,24 @@ async function fetchNextGame() {
 
 /**
  * Scrape do placardefutebol.com.br.
- * URL: https://www.placardefutebol.com.br/time/cruzeiro/proximos-jogos
+ * URL: https://www.placardefutebol.com.br/time/atletico-go/proximos-jogos
  *
  * Estrutura atual do HTML (jul/2026):
  *   <a class="match__lg" href="...">
  *     <div class="match__lg_card">
- *       <div class="match__lg_card--league">Campeonato Brasileiro</div>
- *       <div class="match__lg_card--ht-name text">Cruzeiro</div>
- *       <div class="match__lg_card--at-name text">Atlético-MG</div>
+ *       <div class="match__lg_card--league">Campeonato Brasileiro - Série B</div>
+ *       <div class="match__lg_card--ht-name text">Atlético-GO</div>
+ *       <div class="match__lg_card--at-name text">Vila Nova</div>
  *       <div class="match__lg_card--ht-logo">...</div>
  *       <div class="match__lg_card--at-logo">...</div>
  *       <div class="match__lg_card--info">
- *         <div class="match__lg_card--datetime">SÁB, 15/08<br>16:30</div>
+ *         <div class="match__lg_card--datetime">SÁB, 15/08<br>16:00</div>
  *       </div>
  *     </div>
  *   </a>
  */
 async function scrapePlacarFutebol() {
-  const url = 'https://www.placardefutebol.com.br/time/cruzeiro/proximos-jogos';
+  const url = 'https://www.placardefutebol.com.br/time/atletico-go/proximos-jogos';
   const { data: html } = await axios.get(url, {
     headers: { 'User-Agent': USER_AGENT },
     timeout: 10000,
@@ -79,10 +79,12 @@ async function scrapePlacarFutebol() {
     if (homeLogo.startsWith('//')) homeLogo = 'https:' + homeLogo;
     if (awayLogo.startsWith('//')) awayLogo = 'https:' + awayLogo;
 
-    // Verifica se o Cruzeiro está envolvido
-    const homeIsCruzeiro = /cruzeiro|raposa|cabuloso/i.test(homeName);
-    const awayIsCruzeiro = /cruzeiro|raposa|cabuloso/i.test(awayName);
-    if (!homeIsCruzeiro && !awayIsCruzeiro) return;
+    // Verifica se o Atlético-GO está envolvido (aceita "Atlético-GO",
+    // "Atlético GO", "Atlético Goianiense", "Dragão")
+    const atleticoRe = /at[ée]tico[- ]go(?:ianiense)?|at[ée]tico de goi[áa]s|drag[ãa]o/i;
+    const homeIsAtleticoGo = atleticoRe.test(homeName);
+    const awayIsAtleticoGo = atleticoRe.test(awayName);
+    if (!homeIsAtleticoGo && !awayIsAtleticoGo) return;
 
     // Extrai data e horário do texto "SÁB, 15/08\n16:30" ou "amanhã\n17:30"
     let dateStr = '';
@@ -138,9 +140,10 @@ async function scrapePlacarFutebol() {
     const compMap = {
       'copa do brasil': 'Copa do Brasil',
       'campeonato brasileiro': 'Campeonato Brasileiro',
+      'campeonato brasileiro - série b': 'Campeonato Brasileiro - Série B',
       'copa libertadores': 'Copa Libertadores',
       'copa sul-americana': 'Copa Sul-Americana',
-      'campeonato mineiro': 'Campeonato Mineiro',
+      'campeonato goiano': 'Campeonato Goiano',
       'recopa sul-americana': 'Recopa Sul-Americana',
       'mundial de clubes': 'Mundial de Clubes',
     };

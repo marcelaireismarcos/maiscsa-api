@@ -19,7 +19,7 @@ const parser = new Parser({
   },
 });
 
-// ─── Fontes de futebol GERAL (sem foco no Cruzeiro) ───────────
+// ─── Fontes de futebol GERAL (sem foco no Atlético-GO) ───────────
 const SOURCES = [
   // Brasileirão Série A
   {
@@ -50,27 +50,30 @@ const SOURCES = [
     name:  'Futebol',
     url:   'https://www.gazetaesportiva.com/feed/',
     color: '#E65100',
-    filter: true, // filtra para excluir notícias do Cruzeiro EC
+    filter: true, // filtra para excluir notícias do Atlético-GO
   },
 ];
 
-// Palavras-chave que identificam notícias do CRUZEIRO EC (para excluir)
-const CRUZEIRO_KEYWORDS = [
-  'cruzeiro',
-  'cruzeiro ec',
-  'cruzeiro esporte clube',
-  'cruzeiro-mg',
-  'cruzeiro mg',
-  'raposa',
-  'raposas',
-  'cabuloso',
-  'toca da raposa',
-  'mundo azul',
-  'nação azul',
-  'nacao azul',
-  'belo horizonte',
-  'mineirão',
-  'mineirao'
+// Palavras-chave que identificam notícias do ATLÉTICO-GO (para excluir)
+const ATLETICO_GO_KEYWORDS = [
+  'atlético goianiense',
+  'atletico goianiense',
+  'atlético clube goianiense',
+  'atletico clube goianiense',
+  'atlético-go',
+  'atletico-go',
+  'atlético go',
+  'atletico go',
+  'atlético de goiás',
+  'atletico de goias',
+  'dragão',
+  'dragao',
+  'dragão goiano',
+  'dragao goiano',
+  'goiânia',
+  'goiania',
+  'antônio accioly',
+  'antonio accioly'
 ];
 
 // ─── fetchAll ──────────────────────────────────────────────────
@@ -135,9 +138,9 @@ async function fetchOne(source) {
       sourceName = rawTitle.substring(idx + 3).trim();
     }
 
-    // Exclui notícias do Cruzeiro EC — já aparecem no feed principal
+    // Exclui notícias do Atlético-GO — já aparecem no feed principal
     const combined = (title + ' ' + (entry.contentSnippet || '')).toLowerCase();
-    if (isCruzeiroNews(combined)) continue;
+    if (isAtleticoGoNews(combined)) continue;
 
     const image = extractImageFromEntry(entry);
     const link  = entry.link || entry.guid || '';
@@ -156,9 +159,9 @@ async function fetchOne(source) {
   return items;
 }
 
-// ─── Verifica se é notícia do Cruzeiro EC ────────────────────────
-function isCruzeiroNews(text) {
-  return CRUZEIRO_KEYWORDS.some(kw => text.includes(kw));
+// ─── Verifica se é notícia do Atlético-GO ────────────────────────
+function isAtleticoGoNews(text) {
+  return ATLETICO_GO_KEYWORDS.some(kw => text.includes(kw));
 }
 
 // ─── Busca og:image ───────────────────────────────────────────
@@ -175,27 +178,6 @@ async function fetchOgImage(item) {
       item.image = m[1];
     }
   } catch (_) {}
-}
-
-// ─── Imagens fallback por fonte ───────────────────────────────
-const CRUZEIRO_CREST = 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Cruzeiro_Esporte_Clube_%28logo%29.svg/330px-Cruzeiro_Esporte_Clube_%28logo%29.svg.png';
-
-const SOURCE_IMAGES = {
-  'Globo Esporte': CRUZEIRO_CREST,
-  'ESPN Brasil':   'https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png&w=1200&h=630&scale=crop&cquality=40&location=origin',
-  'Lance!':        'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
-  'LANCE!':        'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
-  'CNN Brasil':    'https://conteudo.imguol.com.br/c/esporte/layout/1.0/img/uol-esporte-share.png',
-};
-const DEFAULT_IMAGE = CRUZEIRO_CREST;
-
-function getSourceImage(sourceName) {
-  if (!sourceName) return DEFAULT_IMAGE;
-  if (SOURCE_IMAGES[sourceName]) return SOURCE_IMAGES[sourceName];
-  for (const [key, url] of Object.entries(SOURCE_IMAGES)) {
-    if (sourceName.toLowerCase().includes(key.toLowerCase())) return url;
-  }
-  return DEFAULT_IMAGE;
 }
 
 // ─── Helpers ──────────────────────────────────────────────────

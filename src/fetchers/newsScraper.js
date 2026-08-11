@@ -21,11 +21,11 @@ if (!Promise.allSettled) {
 
 // ─── Configuração das fontes raspadas ──────────────────────────
 const SOURCES = [
-  // ── GE Cruzeiro ──────────────────────────────────────────────
-  // Página de notícias do Cruzeiro EC no Globo Esporte
+  // ── GE Atlético-GO ──────────────────────────────────────────────
+  // Página de notícias do Atlético-GO no Globo Esporte
   {
-    name:   'GE Cruzeiro',
-    url:    'https://ge.globo.com/futebol/times/cruzeiro/',
+    name:   'GE Atlético-GO',
+    url:    'https://ge.globo.com/go/futebol/times/atletico-go/',
     color:  '#111111',
     selectors: {
       container: 'a.widget--card, .feed-post-body, .bastian-feed-item',
@@ -36,10 +36,10 @@ const SOURCES = [
       imageLazy: 'data-src, data-original-src',
     },
   },
-  // ── Gazeta Esportiva — página do Cruzeiro ────────────────────
+  // ── Gazeta Esportiva — página do Atlético-GO ────────────────────
   {
     name:   'Gazeta Esportiva',
-    url:    'https://www.gazetaesportiva.com/times/cruzeiro/',
+    url:    'https://www.gazetaesportiva.com/times/atletico-go/',
     color:  '#111111',
     selectors: {
       container: 'section.interna li.noticia, .lista-noticias article',
@@ -53,32 +53,30 @@ const SOURCES = [
       if (!href) return false;
       return href.startsWith('https://www.gazetaesportiva.com/') && href.length > 60;
     },
-    // Filtro por título: só notícias que mencionam o Cruzeiro EC
+    // Filtro por título: só notícias que mencionam o Atlético-GO
     titleFilter: function(title) {
       if (!title) return false;
       var lower = title.toLowerCase();
-      // Exclui outros "Cruzeiro" (Cruzeiro Futebol Clube de Brasília/SP,
-      // Esporte Clube Cruzeiro de Porto Alegre, Cruzeiro do Sul, navio de
-      // cruzeiro, moeda antiga...) antes de aceitar
-      if (lower.indexOf('cruzeiro futebol clube') !== -1
-          || lower.indexOf('esporte clube cruzeiro') !== -1
-          || lower.indexOf('cruzeiro do sul') !== -1
-          || lower.indexOf('cruzeiro marítimo') !== -1 || lower.indexOf('cruzeiro maritimo') !== -1
-          || lower.indexOf('navio de cruzeiro') !== -1 || lower.indexOf('cruzeiro de navio') !== -1) {
+      // Exclui outros "Atlético" (Atlético Mineiro, Athletico Paranaense,
+      // Atlético de Madrid...) antes de aceitar
+      if (lower.indexOf('atlético mineiro') !== -1 || lower.indexOf('atletico mineiro') !== -1
+          || lower.indexOf('atlético paranaense') !== -1 || lower.indexOf('atletico paranaense') !== -1
+          || lower.indexOf('athletico') !== -1
+          || lower.indexOf('atlético de madrid') !== -1 || lower.indexOf('atletico de madrid') !== -1) {
         return false;
       }
-      return lower.indexOf('cruzeiro') !== -1 || lower.indexOf('raposa') !== -1
-          || lower.indexOf('raposas') !== -1 || lower.indexOf('cabuloso') !== -1
-          || lower.indexOf('toca da raposa') !== -1 || lower.indexOf('mundo azul') !== -1
-          || lower.indexOf('nação azul') !== -1 || lower.indexOf('nacao azul') !== -1
-          || lower.indexOf('belo horizonte') !== -1 || lower.indexOf('mineirão') !== -1
-          || lower.indexOf('mineirao') !== -1;
+      return lower.indexOf('atlético goianiense') !== -1 || lower.indexOf('atletico goianiense') !== -1
+          || lower.indexOf('atlético-go') !== -1 || lower.indexOf('atletico-go') !== -1
+          || lower.indexOf('atlético de goiás') !== -1 || lower.indexOf('atletico de goias') !== -1
+          || lower.indexOf('dragão') !== -1 || lower.indexOf('dragao') !== -1
+          || lower.indexOf('goiânia') !== -1 || lower.indexOf('goiania') !== -1
+          || lower.indexOf('antônio accioly') !== -1 || lower.indexOf('antonio accioly') !== -1;
     },
   },
-  // ── Lance! Cruzeiro ──────────────────────────────────────────
+  // ── Lance! Atlético-GO ──────────────────────────────────────────
   {
     name:   'Lance!',
-    url:    'https://www.lance.com.br/cruzeiro/',
+    url:    'https://www.lance.com.br/atletico-goianiense/',
     color:  '#FF6F00',
     selectors: {
       container: 'article, .post-item, .card-noticia',
@@ -205,7 +203,7 @@ async function scrapeOne(source) {
     }
     if (!title || title.length < 10) continue;
 
-    // Filtro por título (se definido) — ex: só notícias que mencionam Cruzeiro
+    // Filtro por título (se definido) — ex: só notícias que mencionam Atlético-GO
     if (source.titleFilter && !source.titleFilter(title)) continue;
 
     // Extrai imagem

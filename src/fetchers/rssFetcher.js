@@ -37,143 +37,138 @@ const parser = new Parser({
 const SOURCES = [
   // ── FEEDS RSS DIRETOS (com imagem) ──────────────────────────
   {
-    name:   'GE Cruzeiro',
-    url:    'https://ge.globo.com/futebol/times/cruzeiro/feed/',
+    name:   'GE Atlético-GO',
+    url:    'https://ge.globo.com/go/futebol/times/atletico-go/feed/',
     color:  '#111111',
     filter: false,
   },
   {
     name:   'Lance!',
-    url:    'https://www.lance.com.br/cruzeiro/feed/',
+    url:    'https://www.lance.com.br/atletico-goianiense/feed/',
     color:  '#FF6F00',
     filter: true,
   },
   // ── GOOGLE NEWS ────────────────────────────────────────────
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=Cruzeiro+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=%22Atletico+GO%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=%22Cruzeiro+EC%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=%22Atletico+Goianiense%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=%22Raposa%22+Cruzeiro+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=%22Atletico+de+Goias%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#000000',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=Cruzeiro+not%C3%ADcias+2026&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=Atletico+GO+not%C3%ADcias+2026&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:uol.com.br+cruzeiro+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:uol.com.br+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:ge.globo.com+cruzeiro+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:ge.globo.com+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#000000',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:espn.com.br+cruzeiro+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:espn.com.br+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#E63946',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:cnnbrasil.com.br+cruzeiro+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:cnnbrasil.com.br+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#2E7D32',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:terra.com.br+cruzeiro+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:terra.com.br+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#1565C0',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:lance.com.br+cruzeiro+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:lance.com.br+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#FF6F00',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:oglobo.globo.com+cruzeiro+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:oglobo.globo.com+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:gazetaesportiva.com+cruzeiro+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:gazetaesportiva.com+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#880E4F',
     filter:       true,
     isGoogleNews: true,
   },
 ];
 
-const KEYWORDS = ['cruzeiro', 'cruzeiro ec', 'cruzeiro esporte clube',
-  'cruzeiro-mg', 'cruzeiro mg', 'raposa', 'raposas', 'cabuloso',
-  'toca da raposa', 'mundo azul', 'nação azul', 'nacao azul',
-  'belo horizonte', 'mineirão', 'mineirao', 'celeste'];
+const KEYWORDS = ['atlético goianiense', 'atletico goianiense',
+  'atlético clube goianiense', 'atletico clube goianiense',
+  'atlético-go', 'atletico-go', 'atlético go', 'atletico go',
+  'atlético de goiás', 'atletico de goias',
+  'dragão', 'dragao', 'dragão goiano', 'dragao goiano',
+  'goiânia', 'goiania', 'antônio accioly', 'antonio accioly'];
 
 // ─── Filtros de qualidade (mesmos do app) ─────────────────────
-// Nome explícito de OUTROS clubes chamados "Cruzeiro" (Cruzeiro Futebol
-// Clube de Brasília/SP, Esporte Clube Cruzeiro de Porto Alegre, etc.) ou de
-// contexto não esportivo ("Cruzeiro do Sul" — constelação, cidade,
-// universidade, companhia aérea —, navio de cruzeiro, moeda antiga) que NÃO
-// são o Cruzeiro EC de Belo Horizonte.
-const OTHER_CRUZEIRO_MARKERS = [
+// Nome explícito de OUTROS clubes chamados "Atlético" (Atlético Mineiro,
+// Athletico Paranaense, Atlético de Madrid, Atlético Nacional, etc.) que NÃO
+// são o Atlético-GO. Só exluem quando o texto NÃO tem termo específico do
+// Atlético-GO — assim "Atlético-GO x Atlético-MG" continua valendo.
+const OTHER_ATLETICO_MARKERS = [
   // Outros clubes/times
-  'cruzeiro futebol clube', 'esporte clube cruzeiro',
-  'cruzeiro-rs', 'cruzeiro rs', 'cruzeiro de porto alegre',
-  'cruzeiro-df', 'cruzeiro df', 'cruzeiro de brasília', 'cruzeiro de brasilia',
-  // Contextos não esportivos
-  'cruzeiro do sul', 'cruzeiro marítimo', 'cruzeiro maritimo',
-  'navio de cruzeiro', 'cruzeiro de navio', 'cruzeiro a bordo',
-  'cruzeiro real', 'cruzeiro novo', 'cruzados novos'
+  'atlético mineiro', 'atletico mineiro',
+  'atlético paranaense', 'atletico paranaense',
+  'athlético paranaense', 'athletico paranaense',
+  'atlético de madrid', 'atletico de madrid',
+  'atlético madrid', 'atletico madrid',
+  'atlético nacional', 'atletico nacional',
+  'atlético tucumán', 'atletico tucuman',
+  'atlético san luis', 'atletico san luis',
+  'atlético bucaramanga', 'atletico bucaramanga',
+  'atlético de kolkata', 'atletico de kolkata'
 ];
 
-// Competições/estados onde só existe OUTRO "Cruzeiro" (o de Minas Gerais
-// nunca joga). Só excluem quando o texto NÃO tem termo específico do clube
-// mineiro — evita derrubar notícia do Cruzeiro que só MENCIONA a competição
-// de passagem.
-const OTHER_CRUZEIRO_COMPETITION_MARKERS = [
-  'campeonato gaúcho', 'campeonato gaucho',
-  'campeonato candango', 'campeonato brasiliense'
-];
-
-// Termos que identificam o Cruzeiro EC de Minas Gerais.
-const CRUZEIRO_BRASIL_TERMS = [
-  'brasileirão', 'brasileirao', 'libertadores', 'sul-americana',
-  'copa do brasil', 'campeonato mineiro', 'mineiro', 'belo horizonte',
-  'mineirão', 'mineirao', 'toca da raposa', 'cabuloso', 'raposa', 'raposas',
-  'mundo azul', 'nação azul', 'nacao azul', 'celeste',
-  'cruzeiro esporte clube', 'cruzeiro ec', 'cruzeiro-mg', 'cruzeiro mg',
-  'cruzeiro'
+// Termos que identificam o Atlético-GO (Atlético Clube Goianiense).
+const ATLETICO_GO_TERMS = [
+  'atlético goianiense', 'atletico goianiense',
+  'atlético clube goianiense', 'atletico clube goianiense',
+  'atlético-go', 'atletico-go', 'atlético go', 'atletico go',
+  'atlético de goiás', 'atletico de goias',
+  'dragão', 'dragao', 'dragão goiano', 'dragao goiano',
+  'goiânia', 'goiania', 'antônio accioly', 'antonio accioly'
 ];
 
 // Domínios duvidosos / irrelevantes + redes sociais (não abrem no WebView)
@@ -193,17 +188,15 @@ function extractHost(url) {
   return host.toLowerCase();
 }
 
-/** true se a notícia é de OUTRO clube chamado Cruzeiro (não o de Minas Gerais) */
-function isOtherCruzeiro(text) {
+/** true se a notícia é de OUTRO clube chamado Atlético (não o Atlético-GO) */
+function isOtherAtleticoGo(text) {
   const lower = String(text || '').toLowerCase();
-  // 1. Nome explícito de outro "Cruzeiro" / contexto não esportivo → sempre exclui
-  if (OTHER_CRUZEIRO_MARKERS.some(function (m) { return lower.includes(m); })) return true;
-  // 2. Competição de outro "Cruzeiro" → exclui só se não há termo do Cruzeiro-MG
-  const hasBrazilTerm = CRUZEIRO_BRASIL_TERMS.some(function (t) { return lower.includes(t); });
-  if (!hasBrazilTerm && OTHER_CRUZEIRO_COMPETITION_MARKERS.some(function (m) { return lower.includes(m); })) {
-    return true;
-  }
-  return false;
+  // 0. Termo específico do Atlético-GO → nunca exclui (notícia do time,
+  //    mesmo citando outro "Atlético" de passagem)
+  const hasAtleticoGoTerm = ATLETICO_GO_TERMS.some(function (t) { return lower.includes(t); });
+  if (hasAtleticoGoTerm) return false;
+  // 1. Nome explícito de outro "Atlético" → sempre exclui
+  return OTHER_ATLETICO_MARKERS.some(function (m) { return lower.includes(m); });
 }
 
 /** true se o link é de site duvidoso / não abre como artigo */
@@ -287,8 +280,8 @@ async function fetchOne(source) {
     const combined = rawTitle + ' ' + (entry.contentSnippet || '');
     if (source.filter && !isRelevant(combined)) continue;
 
-    // ─── Filtros de qualidade: outros "Cruzeiro" + links duvidosos ───
-    if (isOtherCruzeiro(combined)) continue;
+    // ─── Filtros de qualidade: outros "Atlético" + links duvidosos ───
+    if (isOtherAtleticoGo(combined)) continue;
 
     // Google News: "Título - Nome da Fonte"
     let title      = rawTitle;
@@ -380,33 +373,6 @@ async function fetchOgImage(item) {
       || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image["']/i);
     if (m && isValidImage(m[1])) { item.image = m[1]; return; }
   } catch (_) {}
-}
-
-// ─── Imagens de fallback por fonte ────────────────────────────
-// Imagens reais e em tamanho adequado — não favicons
-const CRUZEIRO_CREST = 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Cruzeiro_Esporte_Clube_%28logo%29.svg/330px-Cruzeiro_Esporte_Clube_%28logo%29.svg.png';
-
-const SOURCE_IMAGES = {
-  'GE':               CRUZEIRO_CREST,
-  'Globo Esporte':    CRUZEIRO_CREST,
-  'GE Cruzeiro':      CRUZEIRO_CREST,
-  'Lance!':           'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
-  'LANCE!':           'https://www.lance.com.br/wp-content/uploads/2023/01/lance-og.jpg',
-  'ESPN Brasil':      'https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png&w=1200&h=630&scale=crop&cquality=40&location=origin',
-  'CNN Brasil':       'https://conteudo.imguol.com.br/c/esporte/layout/1.0/img/uol-esporte-share.png',
-};
-
-// Imagem padrão: escudo do Cruzeiro EC
-const DEFAULT_IMAGE = CRUZEIRO_CREST;
-
-function getSourceImage(sourceName) {
-  if (!sourceName) return DEFAULT_IMAGE;
-  if (SOURCE_IMAGES[sourceName]) return SOURCE_IMAGES[sourceName];
-  // Match parcial
-  for (const [key, url] of Object.entries(SOURCE_IMAGES)) {
-    if (sourceName.toLowerCase().includes(key.toLowerCase())) return url;
-  }
-  return DEFAULT_IMAGE;
 }
 
 // ─── Helpers ──────────────────────────────────────────────────

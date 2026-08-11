@@ -7,7 +7,7 @@
  * enquetes encerradas) ficam no banco do usuário e sobrevivem a tudo.
  *
  * MULTI-APP: todas as funções recebem o `appId` do app dono da enquete.
- * O slug do app (ex.: 'maiscruzeiro') é resolvido para o id via
+ * O slug do app (ex.: 'maisatleticogo') é resolvido para o id via
  * resolveAppId() — que registra o app automaticamente no primeiro uso.
  *
  * Todas as funções públicas são assíncronas.
@@ -18,7 +18,7 @@ const pollDb = require('./pollDb');
 
 const DATA_FILE = path.join(__dirname, '..', 'data', 'polls.json');
 
-const DEFAULT_APP_SLUG = 'maiscruzeiro';
+const DEFAULT_APP_SLUG = 'maisatleticogo';
 
 // ─── Vida útil da enquete: 30 horas ─────────────────────────────
 const POLL_LIFETIME_MS = 30 * 60 * 60 * 1000;
@@ -62,7 +62,7 @@ function expiresDb() {
   return new Date(Date.now() + POLL_LIFETIME_MS).toISOString().slice(0, 19).replace('T', ' ');
 }
 
-// ─── Enquetes padrão do Cruzeiro EC (criadas na primeira execução) ──
+// ─── Enquetes padrão do Atlético-GO (criadas na primeira execução) ──
 // ─── SEM votos de seed ──────────────────────────────────────────
 // IMPORTANTE: cada app tem as PRÓPRIAS enquetes padrão — nunca são
 // compartilhadas entre apps (a separação é pela coluna app_id).
@@ -71,7 +71,7 @@ function getDefaultPolls() {
   return [
     {
       id: 1,
-      question: 'Qual contratação você mais quer para o Cruzeiro?',
+      question: 'Qual contratação você mais quer para o Atlético-GO?',
       options: [
         { id: 'a', text: 'Centroavante de área',    votes: 0 },
         { id: 'b', text: 'Lateral-direito',          votes: 0 },
@@ -84,26 +84,25 @@ function getDefaultPolls() {
     },
     {
       id: 2,
-      question: 'Qual o maior ídolo da história do Cruzeiro?',
+      question: 'Qual o maior ídolo da história do Atlético-GO?',
       options: [
-        { id: 'a', text: 'Tostão',                votes: 0 },
-        { id: 'b', text: 'Raul Plassmann',        votes: 0 },
-        { id: 'c', text: 'Dirceu Lopes',          votes: 0 },
-        { id: 'd', text: 'Alex',                  votes: 0 },
-        { id: 'e', text: 'Fábio',                 votes: 0 },
+        { id: 'a', text: 'Roberto Nunes',           votes: 0 },
+        { id: 'b', text: 'Marcão',                  votes: 0 },
+        { id: 'c', text: 'Júlio César',             votes: 0 },
+        { id: 'd', text: 'Wescley',                 votes: 0 },
+        { id: 'e', text: 'Outro ídolo',             votes: 0 },
       ],
       active:    false,
       createdAt: now,
     },
     {
       id: 3,
-      question: 'O Cruzeiro vai ser campeão brasileiro em 2026?',
+      question: 'O Atlético-GO vai conseguir o acesso em 2026?',
       options: [
         { id: 'a', text: 'Sim, com certeza!',     votes: 0 },
-        { id: 'b', text: 'Vai brigar pelo título', votes: 0 },
-        { id: 'c', text: 'Vai ficar no G-4',        votes: 0 },
-        { id: 'd', text: 'Vai ficar no meio',       votes: 0 },
-        { id: 'e', text: 'Infelizmente não',        votes: 0 },
+        { id: 'b', text: 'Vai brigar até o fim',   votes: 0 },
+        { id: 'c', text: 'Vai ficar no meio',       votes: 0 },
+        { id: 'd', text: 'Infelizmente não',        votes: 0 },
       ],
       active:    false,
       createdAt: now,
@@ -117,7 +116,7 @@ const appIdCache = new Map();
 
 /**
  * Resolve o slug de um app para o id numérico (cria o app se não existir).
- * @param {string} [slug] - ex.: 'maiscruzeiro'. Default: maiscruzeiro
+ * @param {string} [slug] - ex.: 'maisatleticogo'. Default: maisatleticogo
  * @returns {Promise<number>}
  */
 async function resolveAppId(slug) {
@@ -149,7 +148,7 @@ async function resolveAppId(slug) {
   const defaultSlug = DEFAULT_APP_SLUG;
   await pollDb.query(
     'INSERT IGNORE INTO apps (slug, nome, created_at) VALUES (?, ?, ?)',
-    [defaultSlug, 'Bora Cruzeiro', nowDb()]
+    [defaultSlug, 'Mais Atlético GO', nowDb()]
   );
   rows = await pollDb.select('SELECT id FROM apps WHERE slug = ?', [defaultSlug]);
   if (rows.length) {

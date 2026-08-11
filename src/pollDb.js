@@ -5,9 +5,9 @@
  * JSON efêmero do Render free (que era apagado a cada spin-down/restart/redeploy).
  *
  * MULTI-APP: o mesmo banco serve vários apps. Cada app tem uma linha na tabela
- * `apps` (slug único, ex.: 'maiscruzeiro') e suas enquetes ficam isoladas
+ * `apps` (slug único, ex.: 'maisatleticogo') e suas enquetes ficam isoladas
  * pela coluna `app_id` em `enquetes`. Os endpoints aceitam ?app=slug ou o
- * header X-App-Id para escolher o app (default: 'maiscruzeiro').
+ * header X-App-Id para escolher o app (default: 'maisatleticogo').
  *
  * Configuração via variáveis de ambiente (com defaults apontando para a
  * conexão Umbler já usada na pasta php/):
@@ -107,12 +107,12 @@ async function init() {
     ) DEFAULT CHARSET=utf8mb4
   `);
 
-  // 4) App padrão (Bora Cruzeiro)
+  // 4) App padrão (Mais Atlético GO)
   // Sem id fixo: em bancos existentes o id 1 já pertence ao app anterior
   // (ex.: maisfluminense), e o INSERT IGNORE com id explícito seria um no-op.
   // Sem o id, o auto-increment registra o app novo em qualquer cenário.
   await conn.query(
-    `INSERT IGNORE INTO apps (slug, nome, created_at) VALUES ('maiscruzeiro', 'Bora Cruzeiro', ?)`,
+    `INSERT IGNORE INTO apps (slug, nome, created_at) VALUES ('maisatleticogo', 'Mais Atlético GO', ?)`,
     [nowDb()]
   );
 

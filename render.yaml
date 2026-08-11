@@ -12,3 +12,13 @@ services:
         value: production
       - key: PORT
         value: 3000
+      # ═══ Placar ao vivo + push de gol (OneSignal) ═══
+      # Preencha no dashboard do Render (Settings → Environment) — sem esses
+      # valores o servidor sobe normalmente, apenas sem enviar pushes.
+      - key: ONESIGNAL_APP_ID
+        sync: false
+      - key: ONESIGNAL_REST_API_KEY
+        sync: false
+      # - key: LIVE_SCORE_ENABLED     # 'false' desliga o monitor (padrão: ligado)
+      # - key: LIVE_POLL_INTERVAL_S   # segundos durante jogo ao vivo (padrão 60)
+      # - key: LIVE_IDLE_INTERVAL_S   # segundos sem jogo (padrão 600)
