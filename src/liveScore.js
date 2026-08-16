@@ -1,5 +1,5 @@
 /**
- * liveScore.js — Monitor de placar AO VIVO do Atlético-GO com notificações
+ * liveScore.js — Monitor de placar AO VIVO do CSA de Alagoas com notificações
  * push (OneSignal) de gol e eventos da partida.
  *
  * Como funciona:
@@ -121,23 +121,23 @@ function scoreText(m) {
 
 function roomUrl(m) {
   // Toque na notificação de gol → abre direto o chat da partida
-  return m.room ? `maisatleticogo://chat/${m.room}` : 'maisatleticogo://live';
+  return m.room ? `maiscsa://chat/${m.room}` : 'maiscsa://live';
 }
 
 // ─── Eventos ────────────────────────────────────────────────────────
 async function notifyGoal(match, homeScored) {
-  const scorerIsAtletico = homeScored ? match.atleticoIsHome : !match.atleticoIsHome;
+  const scorerIsCsa = homeScored ? match.csaIsHome : !match.csaIsHome;
   const minute = match.minute > 0 ? ` (${match.minute}')` : '';
-  if (scorerIsAtletico) {
+  if (scorerIsCsa) {
     await sendPush(
-      '⚽ GOOOL DO ATLÉTICO-GO!',
+      '⚽ GOOOL DO CSA!',
       `GOOOOOL! ${scoreText(match)}${minute}. Comente com a torcida!`,
       { url: roomUrl(match) }
     );
   } else {
     await sendPush(
       'Gol do adversário 😤',
-      `${scoreText(match)}${minute}. Bora reagir, Dragão!`,
+      `${scoreText(match)}${minute}. Bora reagir, Azulão!`,
       { url: roomUrl(match) }
     );
   }
@@ -147,15 +147,15 @@ async function notifyStart(match) {
   await sendPush(
     '🔴 COMEÇOU!',
     `${match.homeTeam} × ${match.awayTeam} em andamento. Acompanhe ao vivo!`,
-    { url: 'maisatleticogo://live' }
+    { url: 'maiscsa://live' }
   );
 }
 
 async function notifyInterval(match) {
   await sendPush(
     '⏸️ Intervalo',
-    `${scoreText(match)}. Volta que o Dragão precisa de você no chat!`,
-    { url: 'maisatleticogo://live' }
+    `${scoreText(match)}. Volta que o Azulão precisa de você no chat!`,
+    { url: 'maiscsa://live' }
   );
 }
 
@@ -163,7 +163,7 @@ async function notifySecondHalf(match) {
   await sendPush(
     '▶️ 2º TEMPO',
     `${scoreText(match)}. Segundo tempo rolando!`,
-    { url: 'maisatleticogo://live' }
+    { url: 'maiscsa://live' }
   );
 }
 
@@ -171,7 +171,7 @@ async function notifyFinal(prev) {
   await sendPush(
     '🏁 Fim de jogo!',
     `${scoreText(prev)}. Deixe sua análise na torcida!`,
-    { url: 'maisatleticogo://live' }
+    { url: 'maiscsa://live' }
   );
 }
 

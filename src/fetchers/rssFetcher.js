@@ -37,139 +37,138 @@ const parser = new Parser({
 const SOURCES = [
   // ── FEEDS RSS DIRETOS (com imagem) ──────────────────────────
   {
-    name:   'GE Atlético-GO',
-    url:    'https://ge.globo.com/go/futebol/times/atletico-go/feed/',
+    name:   'GE CSA',
+    url:    'https://ge.globo.com/al/futebol/times/csa/feed/',
     color:  '#111111',
     filter: false,
   },
   {
     name:   'Lance!',
-    url:    'https://www.lance.com.br/atletico-goianiense/feed/',
+    url:    'https://www.lance.com.br/csa/feed/',
     color:  '#FF6F00',
     filter: true,
   },
   // ── GOOGLE NEWS ────────────────────────────────────────────
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=%22Atletico+GO%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=%22CSA%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=%22Atletico+Goianiense%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=%22Centro+Sportivo+Alagoano%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=%22Atletico+de+Goias%22+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=%22CSA%22+Alagoas+not%C3%ADcias+2026&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#000000',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=Atletico+GO+not%C3%ADcias+2026&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:uol.com.br+csa+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:uol.com.br+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
-    color:        '#111111',
-    filter:       true,
-    isGoogleNews: true,
-  },
-  {
-    name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:ge.globo.com+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:ge.globo.com+csa+alagoas+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#000000',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:espn.com.br+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:espn.com.br+csa+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#E63946',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:cnnbrasil.com.br+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:cnnbrasil.com.br+csa+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#2E7D32',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:terra.com.br+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:terra.com.br+csa+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#1565C0',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:lance.com.br+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:lance.com.br+csa+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#FF6F00',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:oglobo.globo.com+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:oglobo.globo.com+csa+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#111111',
     filter:       true,
     isGoogleNews: true,
   },
   {
     name:         'Google News',
-    url:          'https://news.google.com/rss/search?q=site:gazetaesportiva.com+atletico-go+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
+    url:          'https://news.google.com/rss/search?q=site:gazetaesportiva.com+csa+futebol&hl=pt-BR&gl=BR&ceid=BR%3Apt-419',
     color:        '#880E4F',
     filter:       true,
     isGoogleNews: true,
   },
 ];
 
-const KEYWORDS = ['atlético goianiense', 'atletico goianiense',
-  'atlético clube goianiense', 'atletico clube goianiense',
-  'atlético-go', 'atletico-go', 'atlético go', 'atletico go',
-  'atlético de goiás', 'atletico de goias',
-  'dragão', 'dragao', 'dragão goiano', 'dragao goiano',
-  'goiânia', 'goiania', 'antônio accioly', 'antonio accioly'];
-
 // ─── Filtros de qualidade (mesmos do app) ─────────────────────
-// Nome explícito de OUTROS clubes chamados "Atlético" (Atlético Mineiro,
-// Athletico Paranaense, Atlético de Madrid, Atlético Nacional, etc.) que NÃO
-// são o Atlético-GO. Só exluem quando o texto NÃO tem termo específico do
-// Atlético-GO — assim "Atlético-GO x Atlético-MG" continua valendo.
-const OTHER_ATLETICO_MARKERS = [
-  // Outros clubes/times
-  'atlético mineiro', 'atletico mineiro',
-  'atlético paranaense', 'atletico paranaense',
-  'athlético paranaense', 'athletico paranaense',
-  'atlético de madrid', 'atletico de madrid',
-  'atlético madrid', 'atletico madrid',
-  'atlético nacional', 'atletico nacional',
-  'atlético tucumán', 'atletico tucuman',
-  'atlético san luis', 'atletico san luis',
-  'atlético bucaramanga', 'atletico bucaramanga',
-  'atlético de kolkata', 'atletico de kolkata'
+// Termos que identificam o CSA (Centro Sportivo Alagoano, o Azulão).
+const CSA_STRONG_TERMS = [
+  'centro sportivo alagoano', 'c.s.a.',
+  'azulão', 'azulao', 'azulão do mutange', 'azulao do mutange',
+  'rei pelé', 'rei pele', 'trapichão', 'trapichao',
+  'estádio rei pelé', 'estadio rei pele', 'mutange'
 ];
 
-// Termos que identificam o Atlético-GO (Atlético Clube Goianiense).
-const ATLETICO_GO_TERMS = [
-  'atlético goianiense', 'atletico goianiense',
-  'atlético clube goianiense', 'atletico clube goianiense',
-  'atlético-go', 'atletico-go', 'atlético go', 'atletico go',
-  'atlético de goiás', 'atletico de goias',
-  'dragão', 'dragao', 'dragão goiano', 'dragao goiano',
-  'goiânia', 'goiania', 'antônio accioly', 'antonio accioly'
+// Contexto brasileiro — ajuda a separar o CSA de Alagoas de outros "CSA".
+const CSA_BRAZIL_CONTEXT = [
+  'alagoas', 'alagoano', 'maceió', 'maceio',
+  'brasileiro', 'serie a', 'série a', 'serie b', 'série b',
+  'serie c', 'série c', 'serie d', 'série d',
+  'copa do brasil', 'copa do nordeste', 'crb', 'asa', 'torcida azulina'
 ];
+
+// Outros clubes/contextos que também usam a sigla "CSA" (ex.: CSA Steaua
+// Bucareste) — excluem quando o texto NÃO tem contexto brasileiro do clube.
+const OTHER_CSA_MARKERS = [
+  'csa steaua', 'steaua bucuresti', 'steaua bucareste', 'fcsb'
+];
+
+/** true se o texto tem referência forte ao CSA (sigla como palavra ou nome). */
+function containsCsaReference(text) {
+  const lower = String(text || '').toLowerCase();
+  if (CSA_STRONG_TERMS.some(t => lower.includes(t))) return true;
+  return /(^|[^a-zà-ú0-9])csa([^a-zà-ú0-9]|$)/i.test(lower);
+}
+
+/** true se é outro "CSA" (não o CSA de Alagoas). */
+function isOtherCsa(text) {
+  const lower = String(text || '').toLowerCase();
+  for (const m of OTHER_CSA_MARKERS) {
+    if (lower.includes(m)) {
+      const hasBrazilContext = CSA_BRAZIL_CONTEXT.some(c => lower.includes(c));
+      if (!hasBrazilContext) return true;
+    }
+  }
+  return false;
+}
 
 // Domínios duvidosos / irrelevantes + redes sociais (não abrem no WebView)
 const DUBIOUS_DOMAINS = [
@@ -186,17 +185,6 @@ function extractHost(url) {
   const colon = host.indexOf(':');
   if (colon >= 0) host = host.substring(0, colon);
   return host.toLowerCase();
-}
-
-/** true se a notícia é de OUTRO clube chamado Atlético (não o Atlético-GO) */
-function isOtherAtleticoGo(text) {
-  const lower = String(text || '').toLowerCase();
-  // 0. Termo específico do Atlético-GO → nunca exclui (notícia do time,
-  //    mesmo citando outro "Atlético" de passagem)
-  const hasAtleticoGoTerm = ATLETICO_GO_TERMS.some(function (t) { return lower.includes(t); });
-  if (hasAtleticoGoTerm) return false;
-  // 1. Nome explícito de outro "Atlético" → sempre exclui
-  return OTHER_ATLETICO_MARKERS.some(function (m) { return lower.includes(m); });
 }
 
 /** true se o link é de site duvidoso / não abre como artigo */
@@ -280,8 +268,8 @@ async function fetchOne(source) {
     const combined = rawTitle + ' ' + (entry.contentSnippet || '');
     if (source.filter && !isRelevant(combined)) continue;
 
-    // ─── Filtros de qualidade: outros "Atlético" + links duvidosos ───
-    if (isOtherAtleticoGo(combined)) continue;
+    // ─── Filtros de qualidade: outro "CSA" + links duvidosos ───
+    if (isOtherCsa(combined)) continue;
 
     // Google News: "Título - Nome da Fonte"
     let title      = rawTitle;
@@ -409,8 +397,8 @@ function fetchHtmlHead(url, maxBytes, timeout, depth = 0) {
 }
 
 function isRelevant(text) {
-  const lower = text.toLowerCase();
-  return KEYWORDS.some(kw => lower.includes(kw));
+  // Fontes filtradas: exige referência forte ao CSA (sigla como palavra ou nome do clube)
+  return containsCsaReference(text);
 }
 
 function isValidImage(url) {

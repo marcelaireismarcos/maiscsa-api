@@ -19,7 +19,7 @@ const parser = new Parser({
   },
 });
 
-// ─── Fontes de futebol GERAL (sem foco no Atlético-GO) ───────────
+// ─── Fontes de futebol GERAL (sem foco no CSA) ───────────
 const SOURCES = [
   // Brasileirão Série A
   {
@@ -50,30 +50,25 @@ const SOURCES = [
     name:  'Futebol',
     url:   'https://www.gazetaesportiva.com/feed/',
     color: '#E65100',
-    filter: true, // filtra para excluir notícias do Atlético-GO
+    filter: true, // filtra para excluir notícias do CSA
   },
 ];
 
-// Palavras-chave que identificam notícias do ATLÉTICO-GO (para excluir)
-const ATLETICO_GO_KEYWORDS = [
-  'atlético goianiense',
-  'atletico goianiense',
-  'atlético clube goianiense',
-  'atletico clube goianiense',
-  'atlético-go',
-  'atletico-go',
-  'atlético go',
-  'atletico go',
-  'atlético de goiás',
-  'atletico de goias',
-  'dragão',
-  'dragao',
-  'dragão goiano',
-  'dragao goiano',
-  'goiânia',
-  'goiania',
-  'antônio accioly',
-  'antonio accioly'
+// Palavras-chave que identificam notícias do CSA (para excluir)
+const CSA_KEYWORDS = [
+  'centro sportivo alagoano',
+  'c.s.a.',
+  'azulão',
+  'azulao',
+  'azulão do mutange',
+  'azulao do mutange',
+  'mutange',
+  'trapichão',
+  'trapichao',
+  'rei pelé',
+  'rei pele',
+  'estádio rei pelé',
+  'estadio rei pele'
 ];
 
 // ─── fetchAll ──────────────────────────────────────────────────
@@ -86,7 +81,7 @@ async function fetchAll() {
       console.log(`  [outras/${SOURCES[i].name}] ${r.value.length} itens`);
       items.push(...r.value);
     } else {
-      console.warn(`  [outras/${SOURCES[i].name}] falhou: ${r.reason?.message}`);
+      console.warn(`  [outras/${SOURCES[i].name}] falhou: ${r.reason && r.reason.message}`);
     }
   });
 
@@ -138,9 +133,9 @@ async function fetchOne(source) {
       sourceName = rawTitle.substring(idx + 3).trim();
     }
 
-    // Exclui notícias do Atlético-GO — já aparecem no feed principal
+    // Exclui notícias do CSA — já aparecem no feed principal
     const combined = (title + ' ' + (entry.contentSnippet || '')).toLowerCase();
-    if (isAtleticoGoNews(combined)) continue;
+    if (isCsaNews(combined)) continue;
 
     const image = extractImageFromEntry(entry);
     const link  = entry.link || entry.guid || '';
@@ -159,9 +154,11 @@ async function fetchOne(source) {
   return items;
 }
 
-// ─── Verifica se é notícia do Atlético-GO ────────────────────────
-function isAtleticoGoNews(text) {
-  return ATLETICO_GO_KEYWORDS.some(kw => text.includes(kw));
+// ─── Verifica se é notícia do CSA ────────────────────────
+function isCsaNews(text) {
+  if (CSA_KEYWORDS.some(kw => text.includes(kw))) return true;
+  // Sigla "csa" como palavra isolada (aceita "csa", "csa,", "(csa)", ...)
+  return /(^|[^a-zà-ú0-9])csa([^a-zà-ú0-9]|$)/i.test(text);
 }
 
 // ─── Busca og:image ───────────────────────────────────────────

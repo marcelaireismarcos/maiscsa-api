@@ -1,5 +1,5 @@
 /**
- * liveScraper.js — Scraper do jogo AO VIVO do Atlético-GO.
+ * liveScraper.js — Scraper do jogo AO VIVO do CSA.
  *
  * Fontes (placardefutebol.com.br, mesmo site do gameScraper):
  *   1. GET /jogos-em-andamento  → lista todos os jogos em andamento com
@@ -8,7 +8,7 @@
  *      ("15/08/2026 às 16:00"), competição, rodada, estádio e escudos.
  *      Usada apenas para completar os detalhes do jogo ao vivo.
  *
- * Retorna o jogo do Atlético-GO se estiver AO VIVO, ou null caso contrário.
+ * Retorna o jogo do CSA se estiver AO VIVO, ou null caso contrário.
  */
 const axios = require('axios');
 const cheerio = require('cheerio');
@@ -24,11 +24,11 @@ const LIVE_URL = BASE + '/jogos-em-andamento';
 /** Detalhes da página individual do jogo — cache de 30 min (não muda durante a partida) */
 const detailCache = new NodeCache({ stdTTL: 1800 });
 
-/** Mesma regex do gameScraper: aceita "Atlético-GO", "Atlético Goianiense", "Dragão", etc. */
-const ATLETICO_RE = /at[ée]tico[- ]go(?:ianiense)?|at[ée]tico de goi[áa]s|drag[ãa]o/i;
+/** Mesma regex do gameScraper: aceita "CSA", "Centro Sportivo Alagoano", "Azulão", etc. */
+const CSA_RE = /(?:^|[^a-z0-9])csa(?:[^a-z0-9]|$)|centro sportivo alagoano|azulao|mutange/i;
 
 /**
- * Busca o jogo ao vivo do Atlético-GO.
+ * Busca o jogo ao vivo do CSA.
  * @returns {Promise<object|null>} jogo normalizado ou null (não está ao vivo).
  */
 async function fetchLiveMatch() {
@@ -38,7 +38,7 @@ async function fetchLiveMatch() {
   });
   const $ = cheerio.load(html);
 
-  // ─── Encontra o jogo do Atlético-GO na lista de jogos em andamento ───
+  // ─── Encontra o jogo do CSA na lista de jogos em andamento ───
   // Estrutura (verificado em 2026):
   //   <a href="/liga/DD-MM-AAAA-time-x-time.html">
   //     <div class="row align-items-center content">
@@ -75,9 +75,11 @@ async function fetchLiveMatch() {
 
     const homeName = teamNames[0];
     const awayName = teamNames[1];
-    const homeIsAtletico = ATLETICO_RE.test(homeName);
-    const awayIsAtletico = ATLETICO_RE.test(awayName);
-    if (!homeIsAtletico && !awayIsAtletico) return;
+    // Normaliza antes de testar: o HTML pode trazer "é" composto ou decomposto,
+    // quebrando a comparação direta com o acento do fonte (mesma correção do gameScraper).
+    const homeIsCsa = CSA_RE.test(normalizeName(homeName));
+    const awayIsCsa = CSA_RE.test(normalizeName(awayName));
+    if (!homeIsCsa && !awayIsCsa) return;
 
     match = {
       key: href, // URL do jogo = id estável da partida
@@ -89,7 +91,7 @@ async function fetchLiveMatch() {
       statusLabel: statusLabel || 'AO VIVO',
       minute: extractMinute(statusLabel),
       status: normalizeStatus(statusLabel),
-      atleticoIsHome: homeIsAtletico,
+      csaIsHome: homeIsCsa,
       competition: currentLeague,
       round: '',
       venue: '',
@@ -160,7 +162,7 @@ async function fetchMatchDetails(matchUrl) {
   if (logos.length > 0) details.homeLogo = normalizeImageUrl(logos[0]);
   if (logos.length > 1) details.awayLogo = normalizeImageUrl(logos[1]);
 
-  // Linhas de detalhe: "15/08/2026 às 16:00", "Serra Dourada (Goiânia, GO)", ...
+  // Linhas de detalhe: "15/08/2026 às 16:00", "Estádio Rei Pelé (Maceió, AL)", ...
   $('.match-details p').each((_, el) => {
     const text = $(el).text().trim();
     const dt = text.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s*[àa]s?\s*(\d{1,2}):(\d{2})/i);
@@ -196,6 +198,14 @@ function normalizeStatus(label) {
   const min = extractMinute(label);
   if (min >= 0) return min >= 46 ? '2H' : '1H';
   return 'LIVE';
+}
+
+/** "CSA" / "Azulão" → "csa" / "azulao" (minúsculas, sem acentos). */
+function normalizeName(name) {
+  return String(name)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 }
 
 function normalizeImageUrl(src) {

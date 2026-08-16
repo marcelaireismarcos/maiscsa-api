@@ -1,5 +1,5 @@
 /**
- * gameScraper.js — Scraper gratuito do próximo jogo do Atlético-GO.
+ * gameScraper.js — Scraper gratuito do próximo jogo do CSA.
  *
  * Fonte: placardefutebol.com.br (HTML estático, sem JS, sem API key)
  * Cache de 30 min via NodeCache.
@@ -18,7 +18,7 @@ const USER_AGENT =
   '(KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
 
 /**
- * Busca o próximo jogo do Atlético-GO no placardefutebol.com.br.
+ * Busca o próximo jogo do CSA no placardefutebol.com.br.
  * Resultado é cacheado por 30 min.
  */
 async function fetchNextGame() {
@@ -36,14 +36,14 @@ async function fetchNextGame() {
 
 /**
  * Scrape do placardefutebol.com.br.
- * URL: https://www.placardefutebol.com.br/time/atletico-go/proximos-jogos
+ * URL: https://www.placardefutebol.com.br/time/csa/proximos-jogos
  *
  * Estrutura atual do HTML (jul/2026):
  *   <a class="match__lg" href="...">
  *     <div class="match__lg_card">
- *       <div class="match__lg_card--league">Campeonato Brasileiro - Série B</div>
- *       <div class="match__lg_card--ht-name text">Atlético-GO</div>
- *       <div class="match__lg_card--at-name text">Vila Nova</div>
+ *       <div class="match__lg_card--league">Campeonato Brasileiro - Série D</div>
+ *       <div class="match__lg_card--ht-name text">CSA</div>
+ *       <div class="match__lg_card--at-name text">CRB</div>
  *       <div class="match__lg_card--ht-logo">...</div>
  *       <div class="match__lg_card--at-logo">...</div>
  *       <div class="match__lg_card--info">
@@ -53,7 +53,7 @@ async function fetchNextGame() {
  *   </a>
  */
 async function scrapePlacarFutebol() {
-  const url = 'https://www.placardefutebol.com.br/time/atletico-go/proximos-jogos';
+  const url = 'https://www.placardefutebol.com.br/time/csa/proximos-jogos';
   const { data: html } = await axios.get(url, {
     headers: { 'User-Agent': USER_AGENT },
     timeout: 10000,
@@ -79,12 +79,15 @@ async function scrapePlacarFutebol() {
     if (homeLogo.startsWith('//')) homeLogo = 'https:' + homeLogo;
     if (awayLogo.startsWith('//')) awayLogo = 'https:' + awayLogo;
 
-    // Verifica se o Atlético-GO está envolvido (aceita "Atlético-GO",
-    // "Atlético GO", "Atlético Goianiense", "Dragão")
-    const atleticoRe = /at[ée]tico[- ]go(?:ianiense)?|at[ée]tico de goi[áa]s|drag[ãa]o/i;
-    const homeIsAtleticoGo = atleticoRe.test(homeName);
-    const awayIsAtleticoGo = atleticoRe.test(awayName);
-    if (!homeIsAtleticoGo && !awayIsAtleticoGo) return;
+    // Verifica se o CSA está envolvido (aceita "CSA", "Centro Sportivo
+    // Alagoano", "Azulão", "Mutange", com ou sem acento). A sigla "csa" é
+    // testada como palavra isolada para não casar dentro de outro nome.
+    // Normaliza antes de testar: o HTML pode trazer "ã" composto ou decomposto
+    // (a + til separado), quebrando comparação direta com o acento do fonte.
+    const csaRe = /(?:^|[^a-z0-9])csa(?:[^a-z0-9]|$)|centro sportivo alagoano|azulao|mutange/i;
+    const homeIsCsa = csaRe.test(normalizeName(homeName));
+    const awayIsCsa = csaRe.test(normalizeName(awayName));
+    if (!homeIsCsa && !awayIsCsa) return;
 
     // Extrai data e horário do texto "SÁB, 15/08\n16:30" ou "amanhã\n17:30"
     let dateStr = '';
@@ -141,9 +144,12 @@ async function scrapePlacarFutebol() {
       'copa do brasil': 'Copa do Brasil',
       'campeonato brasileiro': 'Campeonato Brasileiro',
       'campeonato brasileiro - série b': 'Campeonato Brasileiro - Série B',
+      'campeonato brasileiro - série c': 'Campeonato Brasileiro - Série C',
+      'campeonato brasileiro - série d': 'Campeonato Brasileiro - Série D',
       'copa libertadores': 'Copa Libertadores',
       'copa sul-americana': 'Copa Sul-Americana',
-      'campeonato goiano': 'Campeonato Goiano',
+      'campeonato alagoano': 'Campeonato Alagoano',
+      'copa do nordeste': 'Copa do Nordeste',
       'recopa sul-americana': 'Recopa Sul-Americana',
       'mundial de clubes': 'Mundial de Clubes',
     };
@@ -192,6 +198,14 @@ async function scrapePlacarFutebol() {
     '-', nextGame.competition);
 
   return nextGame;
+}
+
+/** "CSA" / "Azulão" → "csa" / "azulao" (minúsculas, sem acentos). */
+function normalizeName(name) {
+  return String(name)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 }
 
 /** Limpa o cache */

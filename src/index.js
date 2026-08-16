@@ -97,7 +97,7 @@ app.get('/debug', async (req, res) => {
   }
 });
 
-// Endpoint de notícias do Atlético-GO
+// Endpoint de notícias do CSA
 app.get('/noticias', async (req, res) => {
   const limit = Math.min(parseInt(req.query.limit) || 50, 100);
 
@@ -140,7 +140,7 @@ app.get('/noticias', async (req, res) => {
   }
 });
 
-// ─── Endpoint: Outras notícias (futebol geral, sem Atlético-GO) ───
+// ─── Endpoint: Outras notícias (futebol geral, sem CSA) ───
 app.get('/outras-noticias', async (req, res) => {
   const limit = Math.min(parseInt(req.query.limit) || 50, 100);
 
@@ -177,12 +177,12 @@ app.get('/outras-noticias', async (req, res) => {
 
 /**
  * Identifica o app da requisição: query ?app=slug ou header X-App-Id.
- * Default: 'maisatleticogo' (app atual — sem mudança para o Android).
+ * Default: 'maiscsa' (app atual — sem mudança para o Android).
  */
 function resolveAppSlug(req) {
   const fromQuery = req.query && req.query.app;
   const fromHeader = req.headers && req.headers['x-app-id'];
-  const slug = fromQuery || fromHeader || 'maisatleticogo';
+  const slug = fromQuery || fromHeader || 'maiscsa';
   return String(slug).trim();
 }
 
@@ -354,7 +354,7 @@ app.get('/enquetes/:id', async (req, res) => {
 // PRÓXIMO JOGO (scraper gratuito — sem API key)
 // ══════════════════════════════════════════════
 
-/** GET /proximo-jogo — Retorna o próximo jogo do Atlético-GO */
+/** GET /proximo-jogo — Retorna o próximo jogo do CSA */
 app.get('/proximo-jogo', async (req, res) => {
   try {
     const game = await gameScraper.fetchNextGame();
@@ -385,9 +385,9 @@ app.get('/proximo-jogo/clear-cache', (req, res) => {
 // ══════════════════════════════════════════════
 
 /**
- * GET /placar-ao-vivo — Jogo ao vivo do Atlético-GO (usado pelo app).
+ * GET /placar-ao-vivo — Jogo ao vivo do CSA (usado pelo app).
  * Resposta com o mesmo formato do /proximo-jogo + placar, minuto, status,
- * room do chat e atleticoIsHome. Se não houver jogo ao vivo: { live: false }.
+ * room do chat e csaIsHome. Se não houver jogo ao vivo: { live: false }.
  */
 app.get('/placar-ao-vivo', async (req, res) => {
   try {
@@ -412,7 +412,7 @@ app.get('/placar-ao-vivo', async (req, res) => {
         minute:       match.minute,
         homeGoals:    match.homeGoals,
         awayGoals:    match.awayGoals,
-        atleticoIsHome: !!match.atleticoIsHome,
+        csaIsHome: !!match.csaIsHome,
         room:         match.room || '',
       },
     });

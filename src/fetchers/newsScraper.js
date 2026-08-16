@@ -21,11 +21,11 @@ if (!Promise.allSettled) {
 
 // ─── Configuração das fontes raspadas ──────────────────────────
 const SOURCES = [
-  // ── GE Atlético-GO ──────────────────────────────────────────────
-  // Página de notícias do Atlético-GO no Globo Esporte
+  // ── GE CSA ──────────────────────────────────────────────────────
+  // Página de notícias do CSA no Globo Esporte
   {
-    name:   'GE Atlético-GO',
-    url:    'https://ge.globo.com/go/futebol/times/atletico-go/',
+    name:   'GE CSA',
+    url:    'https://ge.globo.com/al/futebol/times/csa/',
     color:  '#111111',
     selectors: {
       container: 'a.widget--card, .feed-post-body, .bastian-feed-item',
@@ -36,10 +36,10 @@ const SOURCES = [
       imageLazy: 'data-src, data-original-src',
     },
   },
-  // ── Gazeta Esportiva — página do Atlético-GO ────────────────────
+  // ── Gazeta Esportiva — página do CSA ────────────────────────────
   {
     name:   'Gazeta Esportiva',
-    url:    'https://www.gazetaesportiva.com/times/atletico-go/',
+    url:    'https://www.gazetaesportiva.com/times/csa/',
     color:  '#111111',
     selectors: {
       container: 'section.interna li.noticia, .lista-noticias article',
@@ -53,30 +53,34 @@ const SOURCES = [
       if (!href) return false;
       return href.startsWith('https://www.gazetaesportiva.com/') && href.length > 60;
     },
-    // Filtro por título: só notícias que mencionam o Atlético-GO
+    // Filtro por título: só notícias que mencionam o CSA
     titleFilter: function(title) {
       if (!title) return false;
       var lower = title.toLowerCase();
-      // Exclui outros "Atlético" (Atlético Mineiro, Athletico Paranaense,
-      // Atlético de Madrid...) antes de aceitar
-      if (lower.indexOf('atlético mineiro') !== -1 || lower.indexOf('atletico mineiro') !== -1
-          || lower.indexOf('atlético paranaense') !== -1 || lower.indexOf('atletico paranaense') !== -1
-          || lower.indexOf('athletico') !== -1
-          || lower.indexOf('atlético de madrid') !== -1 || lower.indexOf('atletico de madrid') !== -1) {
+      // Exclui outros contextos que citam "csa" (ex.: CSA Steaua) antes de aceitar
+      if (lower.indexOf('csa steaua') !== -1 || lower.indexOf('steaua bucuresti') !== -1
+          || lower.indexOf('steaua bucareste') !== -1 || lower.indexOf('fcsb') !== -1) {
         return false;
       }
-      return lower.indexOf('atlético goianiense') !== -1 || lower.indexOf('atletico goianiense') !== -1
-          || lower.indexOf('atlético-go') !== -1 || lower.indexOf('atletico-go') !== -1
-          || lower.indexOf('atlético de goiás') !== -1 || lower.indexOf('atletico de goias') !== -1
-          || lower.indexOf('dragão') !== -1 || lower.indexOf('dragao') !== -1
-          || lower.indexOf('goiânia') !== -1 || lower.indexOf('goiania') !== -1
-          || lower.indexOf('antônio accioly') !== -1 || lower.indexOf('antonio accioly') !== -1;
+      var csaRef = lower.indexOf('centro sportivo alagoano') !== -1
+          || lower.indexOf('azulão') !== -1 || lower.indexOf('azulao') !== -1
+          || lower.indexOf('mutange') !== -1
+          || lower.indexOf('trapichão') !== -1 || lower.indexOf('trapichao') !== -1
+          || lower.indexOf('rei pelé') !== -1 || lower.indexOf('rei pele') !== -1
+          || /(^|[^a-zà-ú0-9])csa([^a-zà-ú0-9]|$)/.test(lower);
+      if (!csaRef) return false;
+      // Contexto brasileiro/alagoano ajuda a confirmar que é o CSA de Alagoas
+      return lower.indexOf('alagoas') !== -1 || lower.indexOf('alagoano') !== -1
+          || lower.indexOf('maceió') !== -1 || lower.indexOf('maceio') !== -1
+          || lower.indexOf('brasileiro') !== -1 || lower.indexOf('serie') !== -1
+          || lower.indexOf('série') !== -1 || lower.indexOf('copa do brasil') !== -1
+          || lower.indexOf('copa do nordeste') !== -1;
     },
   },
-  // ── Lance! Atlético-GO ──────────────────────────────────────────
+  // ── Lance! CSA ──────────────────────────────────────────────────
   {
     name:   'Lance!',
-    url:    'https://www.lance.com.br/atletico-goianiense/',
+    url:    'https://www.lance.com.br/csa/',
     color:  '#FF6F00',
     selectors: {
       container: 'article, .post-item, .card-noticia',
@@ -203,7 +207,7 @@ async function scrapeOne(source) {
     }
     if (!title || title.length < 10) continue;
 
-    // Filtro por título (se definido) — ex: só notícias que mencionam Atlético-GO
+    // Filtro por título (se definido) — ex: só notícias que mencionam o CSA
     if (source.titleFilter && !source.titleFilter(title)) continue;
 
     // Extrai imagem
